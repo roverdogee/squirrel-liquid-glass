@@ -1,13 +1,10 @@
 # 鼠须管 Liquid Glass
 
-**简体中文** · [繁體中文](README.zh-Hant.md)　｜　[下载 1.1.2.2 预发布版 PKG](https://github.com/roverdogee/squirrel-liquid-glass/releases/download/v1.1.2.2/Squirrel-Liquid-Glass-1.1.2.2-universal-signed.pkg) · [更新日志](CHANGELOG.md) · [校验与构建](docs/BUILD.md)
+**简体中文** · [繁體中文](README.zh-Hant.md)　｜　[下载 1.1.2.2 正式版](https://github.com/roverdogee/squirrel-liquid-glass/releases/download/v1.1.2.2/Squirrel-Liquid-Glass-1.1.2.2-universal-notarized.pkg) · [更新日志](CHANGELOG.md) · [校验与构建](docs/BUILD.md)
 
 基于 [Rime 鼠须管 1.1.2](https://github.com/rime/squirrel/releases/tag/1.1.2) 的 macOS 输入法社区版。候选窗在 macOS 26 及以上使用原生 Liquid Glass。玻璃背景、蓝色选中区和文字分开绘制，调低背景不透明度也能看清候选字。
 
-**macOS 13 及以上** · Apple Silicon 与 Intel 通用 · 预发布版 · 已使用 Developer ID 签名，**尚未提交 Apple 公证**
-
-> [!WARNING]
-> macOS 可能会阻止从网上下载的未公证安装包。日常使用可选择[已公证的 1.1.2.1](https://github.com/roverdogee/squirrel-liquid-glass/releases/tag/v1.1.2.1)，该版本没有首次备份和菜单恢复功能。[Apple 的安装安全说明](https://support.apple.com/zh-cn/102445)
+**macOS 13 及以上** · Apple Silicon 与 Intel 通用 · 已使用 Developer ID 签名并通过 Apple 公证
 
 **1.1.2.2 新增首次备份和一键恢复。** 每个 macOS 账户第一次启动输入法时，会先备份已有的皮肤文件，再显示玻璃候选窗。沿用你的输入方案、词库和快捷键。想换回原来的外观，点鼠须管菜单里的 **「恢复原有皮肤」**。
 
@@ -28,10 +25,12 @@
 
 ## 安装与升级
 
+**已安装 1.1.2.2 的用户无需重装。** 正式版在原安装包上装订了 Apple 公证票据，应用和安装脚本没有变化。
+
 > [!IMPORTANT]
 > 这是完整的输入法客户端。安装会替换 `/Library/Input Methods/Squirrel.app`，无法与官方版并排安装。**自动备份只包含皮肤相关文件。** 如果需要回退整个程序或词库，请事先另存原 App 和 `~/Library/Rime/`。
 
-1. 保存正在编辑的文档，结束当前输入。[下载 PKG](https://github.com/roverdogee/squirrel-liquid-glass/releases/download/v1.1.2.2/Squirrel-Liquid-Glass-1.1.2.2-universal-signed.pkg)，双击后按系统提示安装。无需下载源码、解压到指定目录或运行旧版换肤脚本。
+1. 保存正在编辑的文档，结束当前输入。[下载已公证的 PKG](https://github.com/roverdogee/squirrel-liquid-glass/releases/download/v1.1.2.2/Squirrel-Liquid-Glass-1.1.2.2-universal-notarized.pkg)，双击后按系统提示安装。无需下载源码、解压到指定目录或运行旧版换肤脚本。
 2. 安装后注销 macOS 并重新登录，让系统刷新输入源和菜单栏。如果没有看到「鼠须管」，在「系统设置 → 键盘 → 文本输入 → 编辑」中添加它。
 3. 切换到鼠须管，打开任意文本框，用原有输入方案打字，无需先移走 `squirrel.custom.yaml`。
 

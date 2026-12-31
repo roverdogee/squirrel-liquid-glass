@@ -4,22 +4,25 @@
 
 ## 验证发布包
 
-在 [v1.1.2.2](https://github.com/roverdogee/squirrel-liquid-glass/releases/tag/v1.1.2.2) 下载 PKG 和 `SHA256SUMS-signed.txt`，放在同一个目录中。进入该目录执行以下命令。SHA-256 用来核对下载文件，签名用于核对发行者。
+下载 [1.1.2.2 通用安装包](https://github.com/roverdogee/squirrel-liquid-glass/releases/download/v1.1.2.2/Squirrel-Liquid-Glass-1.1.2.2-universal-notarized.pkg) 和 [SHA256SUMS-notarized.txt](https://github.com/roverdogee/squirrel-liquid-glass/releases/download/v1.1.2.2/SHA256SUMS-notarized.txt)，放在同一目录。在终端进入该目录，依次核对文件校验值、发行签名和随包附带的公证票据。最后一条命令需要 Xcode 提供的 `stapler`。
 
 ```sh
-shasum -a 256 -c SHA256SUMS-signed.txt
-pkgutil --check-signature Squirrel-Liquid-Glass-1.1.2.2-universal-signed.pkg
+shasum -a 256 -c SHA256SUMS-notarized.txt
+pkgutil --check-signature Squirrel-Liquid-Glass-1.1.2.2-universal-notarized.pkg
+xcrun stapler validate Squirrel-Liquid-Glass-1.1.2.2-universal-notarized.pkg
 ```
 
 | 检查项 | 发布包记录 |
 | --- | --- |
-| SHA-256 | `602ade3e694bd243caeba0d8cce06560ff61a2e02987d9c1663572c4cacfcfbb` |
+| SHA-256 | `76363e02bac500349a91217f0185f58bfc3f1af6dd1f72f0841b3ff5c3996798` |
 | 版本 | `1.1.2.2` |
 | 输入法引擎 | 与 1.1.2.1 相同，librime 1.16.0 |
 | 应用标识符 | `im.rime.inputmethod.Squirrel` |
 | 架构 | `arm64` 和 `x86_64` |
 | 发行签名 | Developer ID Application 和 Developer ID Installer，同一团队 `677H6JJLFN` |
-| Apple 公证 | 未公证。macOS 可能会阻止安装，详见 [Apple 说明](https://support.apple.com/zh-cn/102445) |
+| Apple 公证 | 已通过，公证票据已装订并验证 |
+
+公证使用了原来的 1.1.2.2 签名包，未重新编译。装订票据会改变 PKG 的 SHA-256，包内的应用和安装脚本保持不变。[原始标签](https://github.com/roverdogee/squirrel-liquid-glass/tree/v1.1.2.2) 保留了提交公证前的说明，下载时请使用本页的公证包和对应校验文件。
 
 ## 从源码构建
 

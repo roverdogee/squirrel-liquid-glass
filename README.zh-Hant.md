@@ -1,13 +1,10 @@
 # 鼠鬚管 Liquid Glass
 
-[简体中文](README.md) · **繁體中文**　｜　[下載 1.1.2.2 預先發行版 PKG](https://github.com/roverdogee/squirrel-liquid-glass/releases/download/v1.1.2.2/Squirrel-Liquid-Glass-1.1.2.2-universal-signed.pkg) · [更新紀錄](CHANGELOG.md) · [驗證與建置](docs/BUILD.md)
+[简体中文](README.md) · **繁體中文**　｜　[下載 1.1.2.2 正式版](https://github.com/roverdogee/squirrel-liquid-glass/releases/download/v1.1.2.2/Squirrel-Liquid-Glass-1.1.2.2-universal-notarized.pkg) · [更新紀錄](CHANGELOG.md) · [驗證與建置](docs/BUILD.md)
 
 以 [Rime 鼠鬚管 1.1.2](https://github.com/rime/squirrel/releases/tag/1.1.2) 為基礎的 macOS 輸入法社群版。在 macOS 26 以上版本，候選字視窗採用原生 Liquid Glass。玻璃背景、選取項目的藍色底色與文字分開繪製，即使調低背景的不透明度，候選字依然清晰。
 
-**macOS 13 以上版本** · 支援 Apple 晶片與 Intel 處理器 · 預先發行版 · 已使用 Developer ID 簽署，**尚未送交 Apple 公證**
-
-> [!WARNING]
-> macOS 可能會阻擋從網路下載、尚未取得公證的安裝套件。日常使用可選擇[已通過公證的 1.1.2.1](https://github.com/roverdogee/squirrel-liquid-glass/releases/tag/v1.1.2.1)，該版本沒有首次備份和選單還原功能。[Apple 的安裝安全說明](https://support.apple.com/zh-tw/102445)
+**macOS 13 以上版本** · 支援 Apple 晶片與 Intel 處理器 · 已使用 Developer ID 簽署並通過 Apple 公證
 
 **1.1.2.2 新增首次啟動時自動備份與一鍵還原功能。** 每個 macOS 帳號第一次啟動鼠鬚管時，程式會先備份現有的佈景主題檔案，再顯示玻璃效果的候選字視窗。你可以繼續使用原有的輸入方案、詞庫和快速鍵。想換回原來的外觀，只要從鼠鬚管選單選取 **「還原原有佈景主題」**。
 
@@ -28,10 +25,12 @@
 
 ## 安裝與升級
 
+**已安裝 1.1.2.2 的使用者無須重新安裝。** 正式版在原安裝套件中附上 Apple 公證票據，App 與安裝指令稿均未變更。
+
 > [!IMPORTANT]
 > 這是完整的輸入法安裝套件。安裝時會取代 `/Library/Input Methods/Squirrel.app`，無法與官方版並存。**自動備份僅包含佈景主題相關檔案。** 如果日後需要還原整個程式或詞庫，請先另行備份原本的 App 與 `~/Library/Rime/`。
 
-1. 完成目前的輸入，儲存正在編輯的文件。[下載 PKG](https://github.com/roverdogee/squirrel-liquid-glass/releases/download/v1.1.2.2/Squirrel-Liquid-Glass-1.1.2.2-universal-signed.pkg)，按兩下開啟，依照系統提示安裝。無須下載原始碼、解壓縮到指定位置，或執行舊版佈景主題的安裝指令稿。
+1. 完成目前的輸入，儲存正在編輯的文件。[下載已通過公證的 PKG](https://github.com/roverdogee/squirrel-liquid-glass/releases/download/v1.1.2.2/Squirrel-Liquid-Glass-1.1.2.2-universal-notarized.pkg)，按兩下開啟，依照系統提示安裝。無須下載原始碼、解壓縮到指定位置，或執行舊版佈景主題的安裝指令稿。
 2. 安裝後請登出 macOS 再登入，讓系統更新輸入方式和選單列。若找不到「鼠鬚管」，請前往「系統設定 → 鍵盤 → 文字輸入 → 編輯」，加入鼠鬚管。
 3. 切換到鼠鬚管，在任一文字欄位使用原有輸入方案打字。無須先移走 `squirrel.custom.yaml`。
 
