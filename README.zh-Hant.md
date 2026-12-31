@@ -1,78 +1,81 @@
-# Squirrel Liquid Glass
+# 鼠鬚管 Liquid Glass
 
-[简体中文](README.md) · **繁體中文**　｜　[下載主題 ZIP](https://github.com/roverdogee/squirrel-liquid-glass/releases/latest/download/Squirrel-Liquid-Glass.zip) · [版本紀錄](https://github.com/roverdogee/squirrel-liquid-glass/releases)
+[简体中文](README.md) · **繁體中文**　｜　[下載 1.1.2.1 安裝套件](https://github.com/roverdogee/squirrel-liquid-glass/releases/download/v1.1.2.1/Squirrel-Liquid-Glass-1.1.2.1-universal-notarized.pkg) · [版本說明與校驗碼](https://github.com/roverdogee/squirrel-liquid-glass/releases/tag/v1.1.2.1)
 
-為 macOS [鼠鬚管](https://github.com/rime/squirrel)設計的半透明候選字窗。深藍色標示選取的詞，背景透出桌面的柔和色彩。直式排列保留舒適的行距，橫式排列則讓你在同一行選字。淺色和深色外觀會跟著系統切換。
+以 [Rime 鼠鬚管 1.1.2](https://github.com/rime/squirrel/releases/tag/1.1.2) 為基礎的 macOS 輸入法社群版。在 macOS 26 以上版本，候選字視窗採用原生 Liquid Glass，透出桌面的色彩。文字與選取項目的藍色底色分開繪製，即使調低玻璃層的不透明度，候選字依然清晰。
 
-## 金門大橋 · 實機預覽
+**macOS 13 以上版本** · 支援 Apple 晶片與 Intel 處理器 · 已使用 Developer ID 簽署並通過 Apple 公證
 
-點選下方的「淺色實拍」或「深色實拍」即可在本頁查看。兩張圖使用相同的背景和視窗位置，方便比較。
+![淺色模式下，金門大橋的落日映在海面上。左側直排顯示「海上生明月」，右側橫排顯示「天涯共此時」。](assets/golden-gate-light.png)
 
-<details name="glass-appearance" open>
-<summary><strong>淺色實拍</strong></summary>
-<picture><img src="assets/preview.png" width="100%" alt="金門大橋日落背景上的淺色鼠鬚管候選字窗，左側直式，右側橫式"></picture>
+![深色模式下，月光與橋燈映在金門海峽。候選字視窗採用深色玻璃，選取項目以藍色標示。](assets/golden-gate-dark.png)
+
+<details>
+<summary>展開比較同一張日落桌布下的深色效果</summary>
+
+![同一張日落桌布上的深色候選字視窗，可與第一張圖片比較。](assets/golden-gate-dusk.png)
+
 </details>
-<details name="glass-appearance">
-<summary><strong>深色實拍</strong></summary>
-<picture><img src="assets/preview-dark.png" width="100%" alt="金門大橋日落背景上的深色鼠鬚管候選字窗，左側直式，右側橫式"></picture>
-</details>
 
-附有編號的候選字窗呈現主題效果，上方搜尋欄屬於示範程式。截圖取自 macOS 27.3.1，測試程式採用官方鼠鬚管 1.1.2 的候選字窗原始碼和範例詞。為方便看清細節，測試視窗以 2.5 倍尺寸顯示，截圖為 3072 × 1200 像素。安裝後的字級和間距維持原值，每次只會顯示所選的一種排列方式。
+螢幕快照擷取自 macOS 27.3.1，解析度為 3024 × 1234。展示程式使用本版候選字視窗的原始碼和安裝套件內的配色，將字級與間距放大至約 2.5 倍，並排呈現兩種排列方式。搜尋欄和範例詞彙僅供示範，實際輸入時只會顯示其中一種排列方式。macOS 13–15 使用系統的霧面玻璃效果，外觀會隨桌布和「降低透明度」設定而變化。
 
-## 安裝
+## 安裝與升級
 
-已安裝鼠鬚管即可使用，無須更換輸入方案或詞庫。
+> [!IMPORTANT]
+> 這是完整的輸入法安裝套件。它與官方鼠鬚管使用相同的 App 識別碼和安裝路徑，**會取代現有的鼠鬚管，安裝後須登出**。請先儲存正在編輯的文件。
 
-1. [下載 Squirrel-Liquid-Glass.zip](https://github.com/roverdogee/squirrel-liquid-glass/releases/latest/download/Squirrel-Liquid-Glass.zip)，解壓縮後保留整個資料夾。
-2. 連按兩下 `1-竖排.command` 或 `2-横排.command`。初次安裝任選一種，之後可用同一組檔案切換。
-3. 指令稿會通知鼠鬚管重新部署。若外觀沒有變化，請在輸入法選單中選擇「重新部署」，再重新輸入。
+1. **已安裝鼠鬚管**的使用者請先備份 `~/Library/Rime` 與 `/Library/Input Methods/Squirrel.app`。首次安裝可略過這個步驟。
+2. [下載已公證的 PKG](https://github.com/roverdogee/squirrel-liquid-glass/releases/download/v1.1.2.1/Squirrel-Liquid-Glass-1.1.2.1-universal-notarized.pkg)，按兩下開啟，依照系統提示授權安裝，登出後再登入。無須解壓縮原始碼或執行舊版佈景主題的安裝指令稿。
+3. 在選單列選取「鼠鬚管」。若清單中沒有這個選項，請前往「系統設定 → 鍵盤 → 文字輸入 → 編輯」，加入鼠鬚管。
 
-| 連按兩下檔案 | 效果 |
-| --- | --- |
-| `1-竖排.command` | 直式排列，行距為 8 |
-| `2-横排.command` | 橫式排列，候選詞顯示在同一行 |
-| `3-还原.command` | 移除指令稿安裝的主題，還原原先選用的外觀 |
+安裝套件保留官方的基本輸入方案、辭典與外掛模組。原有使用者會繼續沿用自己的 Rime 資料夾。套件未附白霜、萬象、個人詞庫或學習紀錄。
 
-指令稿使用系統內建的 zsh 與 Ruby，可離線執行，適用於預設目錄 `~/Library/Rime`。若沒有內建 Ruby 或使用自訂目錄，請[手動安裝](#手動安裝)。
+**從舊版佈景主題升級**時，原有的 `squirrel.custom.yaml` 可能會覆寫內建配色。請先備份這個檔案。若先前使用舊版 ZIP 安裝，且仍保留原始資料夾，可在升級前執行其中的 `3-还原.command`。若需手動合併，請只調整舊主題的配色和排列設定，保留自己的 App 設定與快速鍵。
 
-### 連按兩下 .command 需要設定權限嗎？
+## 切換排列方式與調整玻璃效果
 
-**通常不用。** 發行版壓縮檔中的三個指令稿都已具備執行權限。使用 Finder 解壓縮後即可連按兩下。指令稿本身不需要管理員權限、`sudo` 或「完整磁碟取用權」。
-
-- **終端機要求取用「下載項目」檔案夾**。若你從這裡執行指令稿，可允許終端機讀取該檔案夾。也可以改為手動安裝。
-- **提示沒有執行權限**。部分解壓縮工具可能會遺失[執行權限](https://support.apple.com/zh-tw/guide/terminal/apdd100908f-06b3-4e63-8a87-32e71241bab4/mac)。在「終端機」輸入 `cd` 加一個空格，將解壓縮後的 `Squirrel-Liquid-Glass` 檔案夾拖入視窗，按下 Return。接著執行下面這行指令，再連按兩下指令稿。
-
-  ```sh
-  chmod u+x ./1-竖排.command ./2-横排.command ./3-还原.command
-  ```
-
-- **提示無法驗證開發者**。這是 macOS 的安全性檢查，`chmod` 無法解決。可直接[手動安裝](#手動安裝)。若已確認來源且信任指令稿，可依照 [Apple 的說明](https://support.apple.com/zh-tw/102445)，在嘗試開啟後前往「系統設定 → 隱私權與安全性」。若出現「強制打開」，僅為這個指令稿確認。若系統提示檔案已損壞或含有惡意軟體，請停止執行。
-
-## 如何保留原有設定
-
-- 初次安裝會將既有的 `squirrel.custom.yaml` 備份至 `~/Library/Application Support/Squirrel Liquid Glass/Backups/`。
-- 安裝工具在原始檔的 `patch:` 下插入附有標記的區塊，保留原有配色、應用程式設定、選單列與快速鍵。輸入方案、詞庫和學習紀錄均不更動。
-- 還原時會保留你後來在主題區塊外所做的修改。若原先沒有設定檔，且未新增其他內容，指令稿會移除它建立的檔案。
-- 遇到符號連結、非空的行內對照表、同名主題或手動修改過的主題區塊，指令稿會停止。這時請手動合併，避免覆寫原有設定。
-
-## 手動安裝
-
-從鼠鬚管選單開啟「用戶設定」所在的 Rime 目錄。修改後選擇「重新部署」。
-
-**沒有 `squirrel.custom.yaml` 時**，複製壓縮檔內的[同名檔案](squirrel.custom.yaml)即可，預設採直式排列。
-
-**已有此檔案時**，請先備份。將本專案檔案中四個以 `preset_color_schemes/squirrel_glass_` 開頭的配色區塊複製到現有的 `patch:` 下。依需求設定以下兩項。若已有同名鍵，請修改原值，避免重複加入 `patch:` 或同名鍵。
+預設為直排，淺色與深色外觀會隨系統切換。若要改成橫排，請在 `~/Library/Rime/squirrel.custom.yaml` 中加入以下設定，再從輸入法選單選取「重新部署」。若檔案中已有 `patch:`，請將設定合併到同一區塊，避免重複。
 
 ```yaml
 patch:
-  style/color_scheme: squirrel_glass_vertical
-  style/color_scheme_dark: squirrel_glass_vertical_dark
+  style/color_scheme: squirrel_glass_horizontal
+  style/color_scheme_dark: squirrel_glass_horizontal_dark
+  style/glass_alpha: 0.91
+  style/border_line_width: 0.4
 ```
 
-若要改為橫式排列，將兩處 `vertical` 都改成 `horizontal`。手動安裝後，可透過還原原始檔移除主題。請勿編輯 `build/` 內自動產生的檔案。
+| 排列方式 | 淺色配色 | 深色配色 | 預設行距 |
+| --- | --- | --- | --- |
+| 直排 | `squirrel_glass_vertical` | `squirrel_glass_vertical_dark` | 8 |
+| 橫排 | `squirrel_glass_horizontal` | `squirrel_glass_horizontal_dark` | 1 |
 
-## 相容性與來源
+- **玻璃層**　`glass_alpha` 可設為 0 到 1，預設為 0.91。數值越小，玻璃層越透明。設為 0 時，仍會保留配色中指定的背景色。
+- **外框**　`border_line_width` 預設為 0.4 pt，設為 0 可關閉外框。自訂配色須指定 `border_color`。
+- **只調整一款配色**　配色內的設定優先於 `style`。例如，在 `patch:` 下加入 `preset_color_schemes/squirrel_glass_vertical/line_spacing: 10`，即可單獨增加淺色直排的行距。
 
-- 已使用[官方鼠鬚管 1.1.2](https://github.com/rime/squirrel/releases/tag/1.1.2) 隨附的 librime 1.16.0 驗證部署。Liquid Glass 是主題名稱。此版本透過[系統毛玻璃材質](https://github.com/rime/squirrel/blob/1.1.2/sources/SquirrelPanel.swift#L36-L53)模糊背景，折射與框線效果會受鼠鬚管版本、桌布及系統「減少透明度」設定影響。
-- 改編自 Lufs X 的 [macos12_light](https://github.com/LufsX/rime/blob/master/squirrel.yaml)，調整了選取色、背景、字級、圓角與間距，並加入直式、橫式及深色配色。
-- 本專案為獨立社群主題。主題設定與指令稿採用 [GPLv3](LICENSE) 授權。截圖中的 macOS 系統介面與桌布歸原權利人所有。
+所有內建配色都收錄在 [data/squirrel.yaml](data/squirrel.yaml)。請修改自己的 `squirrel.custom.yaml`，重新部署時會覆寫 `build/` 下自動產生的檔案。
+
+## 更新與還原
+
+本版沿用官方的 Sparkle 更新來源。安裝上游更新可能會切換回官方版。若要保留本專案的功能，請從[本專案的發行頁面](https://github.com/roverdogee/squirrel-liquid-glass/releases)下載後續版本。
+
+若要回到官方版，請重新安裝[官方鼠鬚管](https://github.com/rime/squirrel/releases)，還原備份的佈景主題設定，再重新部署。請保留現有的使用者詞庫，以免遺失安裝後新學到的詞彙。
+
+## 原始碼與驗證
+
+[建置與測試](docs/BUILD.md) · [與官方 1.1.2 的程式碼差異](LiquidGlass-1.1.2.1.patch) · [上游說明](README.upstream.md)
+
+| 檔案 | 主要變更 |
+| --- | --- |
+| [SquirrelPanel.swift](sources/SquirrelPanel.swift) | 採用原生玻璃背景，將背景、候選字區域與文字分層繪製 |
+| [SquirrelTheme.swift](sources/SquirrelTheme.swift) | 讀取不透明度、外框寬度與深淺色配色，保留第三方佈景主題的預設行為 |
+| [squirrel.yaml](data/squirrel.yaml) | 為直排與橫排各提供淺色、深色兩款配色 |
+| [project.pbxproj](Squirrel.xcodeproj/project.pbxproj) | 將版本號碼設為 1.1.2.1 |
+
+## 致謝與授權
+
+感謝 [Rime](https://rime.im/) 與[鼠鬚管](https://github.com/rime/squirrel)的開發者。原生玻璃檢視元件移植自[鼠鬚管上游的 0cd71a6 提交紀錄](https://github.com/rime/squirrel/commit/0cd71a6130a5866b0ae6ba0494929ebdc8211194)。
+
+特別感謝 **[Lufs X](https://github.com/LufsX)** 分享 [macos12_light 原作](https://github.com/LufsX/rime/blob/master/squirrel.yaml)。本專案以這套佈景主題為基礎，調整了選取項目的底色、背景、圓角、字級與間距，並加入直排、橫排與深色配色。
+
+本專案由社群獨立建置，依 [GPL v3](LICENSE.txt) 授權發布。各項相依套件與資料均保留原有授權，詳見[來源與授權說明](docs/BUILD.md#sources)。螢幕快照中的 macOS 介面與金門大橋桌布歸原權利人所有。

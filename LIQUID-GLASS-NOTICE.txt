@@ -1,0 +1,24 @@
+Squirrel Liquid Glass 1.1.2.1  |  2026-12-31
+独立社区构建 / Independent community build
+
+Base: Squirrel 1.1.2, Rime developers, GPL v3. See LICENSE.txt and README.md.
+https://github.com/rime/squirrel/tree/876adebaf2f612951dcdca8a591de65401222b9a
+Glass material adapted from Squirrel upstream 0cd71a6130a5866b0ae6ba0494929ebdc8211194.
+https://github.com/rime/squirrel/blob/0cd71a6130a5866b0ae6ba0494929ebdc8211194/sources/SquirrelPanel.swift
+
+Changes by roverdogee: backport the glass background on macOS 26 and later,
+separate background opacity from text, add border line width control,
+set the version to 1.1.2.1 and supply light and dark glass themes in two layouts.
+See the accompanying source archive and LiquidGlass-1.1.2.1.patch for the changes.
+The installer uses Squirrel's original input source identifier and upgrade path.
+
+Public theme: Squirrel Liquid Glass (GPL v3)
+https://github.com/roverdogee/squirrel-liquid-glass
+Based on macos12_light by Lufs X. Thank you for sharing the original theme.
+https://github.com/LufsX/rime/blob/master/squirrel.yaml
+
+Original dependencies and Rime data are from the official Squirrel 1.1.2 package.
+Their respective licenses and notices remain in force.
+https://github.com/rime/squirrel/releases/tag/1.1.2
+librime 1.16.0: https://github.com/rime/librime/tree/a251145d3aafa33871824a40bbec04c966bd8b56
+Sparkle 2.6.2: https://github.com/sparkle-project/Sparkle/tree/2.6.2
