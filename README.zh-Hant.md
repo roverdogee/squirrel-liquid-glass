@@ -4,14 +4,20 @@
 
 為 macOS [鼠鬚管](https://github.com/rime/squirrel)設計的半透明候選字窗。深藍色標示選取的詞，背景透出桌面的柔和色彩。直式排列保留舒適的行距，橫式排列則讓你在同一行選字。淺色和深色外觀會跟著系統切換。
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/preview-dark.png">
-  <img src="assets/preview.png" alt="鼠须管 / 鼠鬚管 · Liquid Glass">
-</picture>
+## 金門大橋 · 實機預覽
 
-[淺色實機截圖](assets/preview.png) · [深色實機截圖](assets/preview-dark.png)
+點選下方的「淺色實拍」或「深色實拍」即可在本頁查看。兩張圖使用相同的背景和視窗位置，方便比較。
 
-圖中附有編號的候選字窗就是主題效果。上方的搜尋欄屬於示範視窗。截圖取自 macOS 27.3.1，獨立測試程式採用官方鼠鬚管 1.1.2 的候選字窗原始碼和範例詞，同時展示兩種排列方式。實際輸入時只會顯示你選的那一種。
+<details name="glass-appearance" open>
+<summary><strong>淺色實拍</strong></summary>
+<picture><img src="assets/preview.png" width="100%" alt="金門大橋日落背景上的淺色鼠鬚管候選字窗，左側直式，右側橫式"></picture>
+</details>
+<details name="glass-appearance">
+<summary><strong>深色實拍</strong></summary>
+<picture><img src="assets/preview-dark.png" width="100%" alt="金門大橋日落背景上的深色鼠鬚管候選字窗，左側直式，右側橫式"></picture>
+</details>
+
+附有編號的候選字窗呈現主題效果，上方搜尋欄屬於示範程式。截圖取自 macOS 27.3.1，測試程式採用官方鼠鬚管 1.1.2 的候選字窗原始碼和範例詞。為方便看清細節，測試視窗以 2.5 倍尺寸顯示，截圖為 3072 × 1200 像素。安裝後的字級和間距維持原值，每次只會顯示所選的一種排列方式。
 
 ## 安裝
 
@@ -27,7 +33,20 @@
 | `2-横排.command` | 橫式排列，候選詞顯示在同一行 |
 | `3-还原.command` | 移除指令稿安裝的主題，還原原先選用的外觀 |
 
-指令稿使用系統內建的 zsh 與 Ruby，可離線執行，無須管理員權限。僅適用於預設使用者目錄 `~/Library/Rime`。若系統限制開啟指令稿、沒有內建 Ruby，或使用自訂目錄，請依下方步驟手動安裝。
+指令稿使用系統內建的 zsh 與 Ruby，可離線執行，適用於預設目錄 `~/Library/Rime`。若沒有內建 Ruby 或使用自訂目錄，請[手動安裝](#手動安裝)。
+
+### 連按兩下 .command 需要設定權限嗎？
+
+**通常不用。** 發行版壓縮檔中的三個指令稿都已具備執行權限。使用 Finder 解壓縮後即可連按兩下。指令稿本身不需要管理員權限、`sudo` 或「完整磁碟取用權」。
+
+- **終端機要求取用「下載項目」檔案夾**。若你從這裡執行指令稿，可允許終端機讀取該檔案夾。也可以改為手動安裝。
+- **提示沒有執行權限**。部分解壓縮工具可能會遺失[執行權限](https://support.apple.com/zh-tw/guide/terminal/apdd100908f-06b3-4e63-8a87-32e71241bab4/mac)。在「終端機」輸入 `cd` 加一個空格，將解壓縮後的 `Squirrel-Liquid-Glass` 檔案夾拖入視窗，按下 Return。接著執行下面這行指令，再連按兩下指令稿。
+
+  ```sh
+  chmod u+x ./1-竖排.command ./2-横排.command ./3-还原.command
+  ```
+
+- **提示無法驗證開發者**。這是 macOS 的安全性檢查，`chmod` 無法解決。可直接[手動安裝](#手動安裝)。若已確認來源且信任指令稿，可依照 [Apple 的說明](https://support.apple.com/zh-tw/102445)，在嘗試開啟後前往「系統設定 → 隱私權與安全性」。若出現「強制打開」，僅為這個指令稿確認。若系統提示檔案已損壞或含有惡意軟體，請停止執行。
 
 ## 如何保留原有設定
 

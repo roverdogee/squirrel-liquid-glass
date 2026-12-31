@@ -4,14 +4,20 @@
 
 为 macOS [鼠须管](https://github.com/rime/squirrel)设计的半透明候选窗。深蓝色标出当前候选词，背景随桌面透出柔和的颜色。竖排留出阅读间距，横排适合在一行内选词。浅色和深色跟随系统切换。
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/preview-dark.png">
-  <img src="assets/preview.png" alt="鼠须管 / 鼠鬚管 · Liquid Glass">
-</picture>
+## 金门大桥 · 真机预览
 
-[浅色实拍](assets/preview.png) · [深色实拍](assets/preview-dark.png)
+点击下方的「浅色实拍」或「深色实拍」在本页查看。两张图使用相同的背景和窗口位置，便于对比。
 
-图中带序号的候选窗是皮肤效果。上方的搜索框属于演示窗口。截图摄于 macOS 27.3.1，独立测试程序使用官方鼠须管 1.1.2 的候选窗源码和示例词，同时展示两种布局。日常输入时显示你选择的一种。
+<details name="glass-appearance" open>
+<summary><strong>浅色实拍</strong></summary>
+<picture><img src="assets/preview.png" width="100%" alt="金门大桥日落背景上的浅色鼠须管候选窗，左侧竖排，右侧横排"></picture>
+</details>
+<details name="glass-appearance">
+<summary><strong>深色实拍</strong></summary>
+<picture><img src="assets/preview-dark.png" width="100%" alt="金门大桥日落背景上的深色鼠须管候选窗，左侧竖排，右侧横排"></picture>
+</details>
+
+带序号的候选窗展示皮肤效果，上方搜索框属于演示程序。截图在 macOS 27.3.1 上使用官方鼠须管 1.1.2 候选窗源码和示例词拍摄。为方便看清细节，测试窗口按 2.5 倍尺寸显示，截图为 3072 × 1200 像素。安装后的字号和间距保持原值，每次显示所选的一种布局。
 
 ## 安装
 
@@ -27,7 +33,20 @@
 | `2-横排.command` | 在一行内排列候选词 |
 | `3-还原.command` | 移除脚本安装的主题，恢复之前的皮肤选择 |
 
-脚本使用系统自带的 zsh 和 Ruby，离线运行，无需管理员权限。仅适用于默认用户目录 `~/Library/Rime`。如果系统限制打开脚本、没有系统 Ruby 或使用自定义目录，可按下方步骤手动安装。
+脚本使用系统自带的 zsh 和 Ruby，离线运行，适用于默认目录 `~/Library/Rime`。如果没有系统 Ruby 或使用自定义目录，请[手动安装](#手动安装)。
+
+### 双击 .command 需要设置权限吗？
+
+**通常不用。** 发布包里的三个脚本都带有执行权限。用访达解压后即可双击。脚本本身不需要管理员权限、`sudo` 或「完全磁盘访问权限」。
+
+- **终端请求访问「下载」文件夹**。若你从这里运行脚本，可允许终端读取该文件夹。也可以改为手动安装。
+- **提示没有执行权限**。部分解压工具会丢失[可执行标记](https://support.apple.com/zh-cn/guide/terminal/apdd100908f-06b3-4e63-8a87-32e71241bab4/mac)。在「终端」输入 `cd` 加一个空格，将解压后的 `Squirrel-Liquid-Glass` 文件夹拖入窗口并按回车。再执行下面这行命令，然后重新双击脚本。
+
+  ```sh
+  chmod u+x ./1-竖排.command ./2-横排.command ./3-还原.command
+  ```
+
+- **提示无法验证开发者**。这是 macOS 的安全检查，`chmod` 无法解决。可直接[手动安装](#手动安装)。如果已核实来源并信任脚本，可按 [Apple 的说明](https://support.apple.com/zh-cn/102445)，在尝试打开后前往「系统设置 → 隐私与安全性」，若出现「仍要打开」，仅为这个脚本确认。若系统提示文件已损坏或含恶意软件，请停止运行。
 
 ## 原配置如何保留
 
