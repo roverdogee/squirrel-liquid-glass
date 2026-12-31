@@ -1,10 +1,17 @@
 # 鼠须管 Liquid Glass
 
-**简体中文** · [繁體中文](README.zh-Hant.md)　｜　[下载 1.1.2.1 安装包](https://github.com/roverdogee/squirrel-liquid-glass/releases/download/v1.1.2.1/Squirrel-Liquid-Glass-1.1.2.1-universal-notarized.pkg) · [版本说明与校验值](https://github.com/roverdogee/squirrel-liquid-glass/releases/tag/v1.1.2.1)
+**简体中文** · [繁體中文](README.zh-Hant.md)　｜　[下载 1.1.2.2 预发布版 PKG](https://github.com/roverdogee/squirrel-liquid-glass/releases/download/v1.1.2.2/Squirrel-Liquid-Glass-1.1.2.2-universal-signed.pkg) · [更新日志](CHANGELOG.md) · [校验与构建](docs/BUILD.md)
 
-基于 [Rime 鼠须管 1.1.2](https://github.com/rime/squirrel/releases/tag/1.1.2) 的 macOS 输入法社区版。候选窗在 macOS 26 及以上使用原生 Liquid Glass，背景透出桌面的颜色。文字和蓝色选中区域单独绘制，调低玻璃层的不透明度时，候选字仍然清晰。
+基于 [Rime 鼠须管 1.1.2](https://github.com/rime/squirrel/releases/tag/1.1.2) 的 macOS 输入法社区版。候选窗在 macOS 26 及以上使用原生 Liquid Glass。玻璃背景、蓝色选中区和文字分开绘制，调低背景不透明度也能看清候选字。
 
-**macOS 13 及以上** · Apple Silicon 与 Intel 通用 · 已通过 Developer ID 签名和 Apple 公证
+**macOS 13 及以上** · Apple Silicon 与 Intel 通用 · 预发布版 · 已使用 Developer ID 签名，**尚未提交 Apple 公证**
+
+> [!WARNING]
+> macOS 可能会阻止从网上下载的未公证安装包。日常使用可选择[已公证的 1.1.2.1](https://github.com/roverdogee/squirrel-liquid-glass/releases/tag/v1.1.2.1)，该版本没有首次备份和菜单恢复功能。[Apple 的安装安全说明](https://support.apple.com/zh-cn/102445)
+
+**1.1.2.2 新增首次备份和一键恢复。** 每个 macOS 账户第一次启动输入法时，会先备份已有的皮肤文件，再显示玻璃候选窗。沿用你的输入方案、词库和快捷键。想换回原来的外观，点鼠须管菜单里的 **「恢复原有皮肤」**。
+
+[安装与升级](#安装与升级) · [备份了什么](#备份了什么) · [如何恢复](#如何恢复) · [横竖排与透明度](#切换布局与调整玻璃)
 
 ![浅色模式下，金门大桥落日映在海上。左侧竖排显示「海上生明月」，右侧横排显示「天涯共此時」。](assets/golden-gate-light.png)
 
@@ -22,19 +29,54 @@
 ## 安装与升级
 
 > [!IMPORTANT]
-> 这是完整的输入法安装包。它与官方鼠须管使用相同的应用标识符和安装路径，**会替换原有鼠须管，安装后需要注销**。请先保存正在编辑的文档。
+> 这是完整的输入法客户端。安装会替换 `/Library/Input Methods/Squirrel.app`，无法与官方版并排安装。**自动备份只包含皮肤相关文件。** 如果需要回退整个程序或词库，请事先另存原 App 和 `~/Library/Rime/`。
 
-1. **已有鼠须管**的用户请先备份 `~/Library/Rime` 和 `/Library/Input Methods/Squirrel.app`。首次安装可跳过备份。
-2. [下载已公证的 PKG](https://github.com/roverdogee/squirrel-liquid-glass/releases/download/v1.1.2.1/Squirrel-Liquid-Glass-1.1.2.1-universal-notarized.pkg)，双击运行，按系统提示授权安装，注销后重新登录。无需解压源码或运行旧版皮肤脚本。
-3. 在菜单栏选择「鼠须管」。若列表中没有它，在「系统设置 → 键盘 → 文本输入 → 编辑」中添加鼠须管。
+1. 保存正在编辑的文档，结束当前输入。[下载 PKG](https://github.com/roverdogee/squirrel-liquid-glass/releases/download/v1.1.2.2/Squirrel-Liquid-Glass-1.1.2.2-universal-signed.pkg)，双击后按系统提示安装。无需下载源码、解压到指定目录或运行旧版换肤脚本。
+2. 安装后注销 macOS 并重新登录，让系统刷新输入源和菜单栏。如果没有看到「鼠须管」，在「系统设置 → 键盘 → 文本输入 → 编辑」中添加它。
+3. 切换到鼠须管，打开任意文本框，用原有输入方案打字，无需先移走 `squirrel.custom.yaml`。
 
-安装包保留官方基础方案、词典和插件。已有用户继续使用原来的 Rime 目录。安装包不附带白霜、万象、个人词库或学习记录。
+### 改了哪些，保留了哪些
 
-**从旧版皮肤升级**时，旧的 `squirrel.custom.yaml` 可能覆盖内置配色。先备份该文件。若之前用旧版 ZIP 安装，且仍保留原文件夹，可以在升级前运行其中的 `3-还原.command`。若需手动合并，请只处理旧主题的配色和布局键，保留自己的应用设置与快捷键。
+| 项目 | 安装或升级后的行为 |
+| --- | --- |
+| 候选窗 | 每个账户首次启动时，默认采用随系统切换深浅色的竖排玻璃外观。已使用本项目内置横排或竖排且深色配色匹配或未指定时，沿用原布局。 |
+| 自定义设置 | 自动换肤只在内存中应用配色，原有 YAML、按应用设置和快捷键留在原处。部署时优先使用用户目录中与内置文件同名的 `default.yaml`、`squirrel.yaml` 和 `*.schema.yaml`。 |
+| 方案、词典和模型 | 继续使用 `~/Library/Rime/` 下已有的方案、词库、学习记录和模型。安装包保留官方基础方案、词典与插件，不附带白霜拼音、万象模型或任何个人词库。 |
+| 输入法引擎 | 与本项目公开版 1.1.2.1 相同，沿用官方鼠须管 1.1.2 的 librime 1.16.0。若原来使用其他自编译版，引擎和随 App 安装的插件也会随程序一起更换。 |
+
+Rime 仍会正常更新 `build/` 缓存、`installation.yaml`、`user.yaml` 和用户词库中的学习记录。
+
+## 备份了什么
+
+在访达按 **⇧⌘G**，粘贴下面的路径并回车。
+
+```text
+~/Library/Application Support/Squirrel Liquid Glass/FirstLaunch/
+```
+
+首次正常启动时，鼠须管从 `~/Library/Rime/` 复制下列**已经存在**的文件，保留相对路径。备份成功后，重启、重新部署和覆盖安装都不会刷新这份备份。
+
+| 文件 | 用途 |
+| --- | --- |
+| `squirrel.custom.yaml` | 原有的鼠须管自定义设置，可能包含配色、字体和应用选项。 |
+| `squirrel.yaml` | 自行放入用户目录的完整配置。多数用户没有这个文件。 |
+| `build/squirrel.yaml` | 当时部署生成的配置，只供比对。 |
+
+新用户可能没有任何旧文件。备份不包含原程序、其他方案、用户词库或语言模型。请保留备份目录及上级目录中的隐藏校验与状态文件。遇到符号链接、权限异常或校验失败，程序会跳过自动换肤。
+
+## 如何恢复
+
+**只想换回原来的外观**　从菜单栏打开鼠须管，选择 **「恢复原有皮肤」**。程序会立即停止自动换肤，重新读取你当前的配置，以后启动也不会再次强制切换。它不会把旧文件写回，因此你在安装后调整的快捷键和应用设置仍然保留。
+
+**菜单里没有这一项**　该选项仅在自动换肤生效时出现。若本来就在使用内置配色、已经恢复过，或已自行更换配色并重新部署，请直接按下节修改配色。全新安装且没有原皮肤时，默认外观仍是 Liquid Glass。
+
+**要找回备份时的设置**　先另存现在的配置，再将备份中的 `squirrel.custom.yaml` 或 `squirrel.yaml` 与 `~/Library/Rime/` 下的同名文件对照，合并需要的设置。若菜单中仍有「恢复原有皮肤」，先点它，再选择「重新部署」。不要把 `build/squirrel.yaml` 当作源文件复制回去，也无需覆盖用户词库。
+
+**要换回原程序**　重新安装[官方鼠须管](https://github.com/rime/squirrel/releases)或原来使用的版本，注销后重新登录。若曾手动指定本项目的配色，请恢复原来的配色键并重新部署。保留现在的用户词库，以免丢失新学的词。
 
 ## 切换布局与调整玻璃
 
-默认竖排，深浅色跟随系统。想改成横排，在 `~/Library/Rime/squirrel.custom.yaml` 中加入下面的设置，然后在输入法菜单选择「重新部署」。如果已经有 `patch:`，请合并其中的键，避免重复。
+下面是横排示例。将设置合并到 `~/Library/Rime/squirrel.custom.yaml`，保存后在鼠须管菜单选择「重新部署」。已有 `patch:` 时，只更新其中对应的键。手动更换配色名后，程序会尊重你的选择，不再自动换肤。
 
 ```yaml
 patch:
@@ -49,28 +91,25 @@ patch:
 | 竖排 | `squirrel_glass_vertical` | `squirrel_glass_vertical_dark` | 8 |
 | 横排 | `squirrel_glass_horizontal` | `squirrel_glass_horizontal_dark` | 1 |
 
-- **玻璃层**　`glass_alpha` 取值为 0 到 1，默认 0.91。值越小，玻璃层越透明。设为 0 时，配色中的背景底色仍然保留。
-- **描边**　`border_line_width` 默认为 0.4 pt，设为 0 可关闭。自定义配色需定义 `border_color`。
-- **单独调某一款配色**　配色内的参数优先于 `style`。例如，在 `patch:` 下添加 `preset_color_schemes/squirrel_glass_vertical/line_spacing: 10`，只增加浅色竖排的行距。
+- `glass_alpha` 控制玻璃层不透明度，范围 0 到 1，默认 0.91。数值越小越透明，设为 0 仍会保留配色的背景底色。
+- `border_line_width` 控制描边，默认 0.4 pt，设为 0 可关闭。自定义配色需要定义 `border_color`。
+- 若要单独调整预设，先退出自动换肤，明确选好上表中的配色，再在 `patch:` 下添加对应参数。例如 `preset_color_schemes/squirrel_glass_vertical/line_spacing: 10` 只会增加浅色竖排的行距。
 
-所有内置配色都在 [data/squirrel.yaml](data/squirrel.yaml)。请修改自己的 `squirrel.custom.yaml`，重新部署会覆盖 `build/` 下的生成文件。
+若用户目录中有完整的旧版 `squirrel.yaml`，手动切换前请确认它包含所选配色。缺少时可从 [data/squirrel.yaml](data/squirrel.yaml) 的 `preset_color_schemes` 中合并对应的深浅色定义。不要编辑 `build/` 中的生成文件。
 
-## 更新与恢复
+## 源码与更新
 
-本版沿用官方 Sparkle 更新源。安装上游更新可能会换回官方版。要保留本项目的改动，请从[本仓库的 Release](https://github.com/roverdogee/squirrel-liquid-glass/releases) 获取后续版本。
-
-要恢复官方版，请重新安装[官方鼠须管](https://github.com/rime/squirrel/releases)，恢复备份的皮肤设置并重新部署。请保留现有用户词库，以免丢失安装后新学的词。
-
-## 源码与验证
-
-[构建和测试](docs/BUILD.md) · [相对官方 1.1.2 的功能补丁](LiquidGlass-1.1.2.1.patch) · [上游说明](README.upstream.md)
+[本版改动](CHANGELOG.md) · [构建和测试](docs/BUILD.md) · [上游说明](README.upstream.md)
 
 | 文件 | 主要改动 |
 | --- | --- |
-| [SquirrelPanel.swift](sources/SquirrelPanel.swift) | 接入原生玻璃背景，将背景、候选区域和文字分层 |
-| [SquirrelTheme.swift](sources/SquirrelTheme.swift) | 读取不透明度、描边宽度与深浅色配色，保留第三方皮肤的默认行为 |
-| [squirrel.yaml](data/squirrel.yaml) | 提供竖排、横排各两套深浅色配色 |
-| [project.pbxproj](Squirrel.xcodeproj/project.pbxproj) | 将版本号设为 1.1.2.1 |
+| [GlassFirstLaunch.swift](sources/GlassFirstLaunch.swift) | 首次备份与校验、记住恢复选择、保护同名用户配置 |
+| [SquirrelConfig.swift](sources/SquirrelConfig.swift) 与 [SquirrelApplicationDelegate.swift](sources/SquirrelApplicationDelegate.swift) | 在内存中应用玻璃配色，按需重载原配置 |
+| [SquirrelInputController.swift](sources/SquirrelInputController.swift) | 在输入法菜单提供恢复入口 |
+| [SquirrelPanel.swift](sources/SquirrelPanel.swift) 与 [SquirrelTheme.swift](sources/SquirrelTheme.swift) | 绘制玻璃背景、选中区和文字，读取布局与透明度 |
+| [postinstall](scripts/postinstall) 与 [InputSource.swift](sources/InputSource.swift) | 在当前登录用户的会话中按实际应用路径注册输入源 |
+
+本版沿用官方 Sparkle 更新源。安装上游更新可能会换回官方版。要保留本项目的功能，请从[本仓库的 Releases](https://github.com/roverdogee/squirrel-liquid-glass/releases) 获取后续版本。
 
 ## 致谢与许可
 

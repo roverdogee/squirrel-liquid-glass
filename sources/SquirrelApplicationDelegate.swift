@@ -122,7 +122,21 @@ final class SquirrelApplicationDelegate: NSObject, NSApplicationDelegate, SPUSta
     }
   }
 
+  private let firstLaunch = GlassFirstLaunch(
+    userDir: SquirrelApp.userDir,
+    supportDir: SquirrelApp.userDir.deletingLastPathComponent()
+      .appendingPathComponent("Application Support/Squirrel Liquid Glass", isDirectory: true))
+  private let sharedFiles = RimeSharedFiles(bundled: Bundle.main.sharedSupportURL!, user: SquirrelApp.userDir)
+  private var mayApplyGlass = false
+  var canRestoreSkin: Bool { config?.glassPalette != nil }
+
+  // Only the input method process enters setupRime. Installer, build and help
+  // invocations must not create a marker for root or another logged-in user.
   func setupRime() {
+    if getuid() != 0 && getuid() == geteuid() {
+      do { mayApplyGlass = try firstLaunch.prepare() }
+      catch { NSLog("Squirrel: skin backup unavailable. Keeping the configured appearance.") }
+    }
     createDirIfNotExist(path: SquirrelApp.userDir)
     createDirIfNotExist(path: SquirrelApp.logDir)
     // swiftlint:disable identifier_name
@@ -144,12 +158,26 @@ final class SquirrelApplicationDelegate: NSObject, NSApplicationDelegate, SPUSta
 
   func startRime(fullCheck: Bool) {
     print("Initializing la rime...")
-    rimeAPI.initialize(nil)
+    // Recompute the shared view after shutdown when redeploying.
+    do {
+      try sharedFiles.refresh()
+    } catch {
+      NSLog("Squirrel: could not isolate conflicting user configuration. Skipping automatic maintenance.")
+      rimeAPI.initialize(nil)
+      return
+    }
+    var paths = RimeTraits.rimeStructInit()
+    paths.setCString(sharedFiles.url.path, to: \.shared_data_dir)
+    paths.setCString(SquirrelApp.userDir.path, to: \.user_data_dir)
+    rimeAPI.initialize(&paths)
     // check for configuration updates
     if rimeAPI.start_maintenance(fullCheck) {
       // update squirrel config
       // print("[DEBUG] maintenance suceeds")
-      _ = rimeAPI.deploy_config_file("squirrel.yaml", "config_version")
+      // Do not retire a user's complete squirrel.yaml based on our release version.
+      let local = SquirrelApp.userDir.appendingPathComponent("squirrel.yaml")
+      let versionKey = FileManager.default.fileExists(atPath: local.path) ? "" : "config_version"
+      _ = rimeAPI.deploy_config_file("squirrel.yaml", versionKey)
     } else {
       // print("[DEBUG] maintenance fails")
     }
@@ -161,10 +189,31 @@ final class SquirrelApplicationDelegate: NSObject, NSApplicationDelegate, SPUSta
       return
     }
 
+    if mayApplyGlass, let config, let support = Bundle.main.sharedSupportURL {
+      do {
+        mayApplyGlass = try config.applyInitialAppearance(firstLaunch, bundle: support)
+      } catch {
+        mayApplyGlass = false
+        NSLog("Squirrel: cannot apply first-launch appearance. Keeping user settings.")
+      }
+    }
     enableNotifications = config!.getString("show_notifications_when") != "never"
     if let panel = panel, let config = self.config {
       panel.load(config: config, forDarkMode: false)
       panel.load(config: config, forDarkMode: true)
+    }
+  }
+
+  func restoreSkin(schemaID: String) {
+    do {
+      try firstLaunch.restore()
+      mayApplyGlass = false
+      panel?.hide()
+      loadSettings()
+      loadSettings(for: schemaID)
+    } catch {
+      NSLog("Squirrel: could not save appearance preference.")
+      NSSound.beep()
     }
   }
 

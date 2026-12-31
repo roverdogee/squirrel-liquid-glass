@@ -1,3 +1,41 @@
+# 鼠须管 Liquid Glass 更新日志 · 鼠鬚管 Liquid Glass 更新紀錄
+
+[简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [所有版本](https://github.com/roverdogee/squirrel-liquid-glass/releases)
+
+## [1.1.2.2](https://github.com/roverdogee/squirrel-liquid-glass/releases/tag/v1.1.2.2) · 2026-12-31
+
+[与 1.1.2.1 对比](https://github.com/roverdogee/squirrel-liquid-glass/compare/v1.1.2.1...v1.1.2.2) · [安装包与校验值](docs/BUILD.md)
+
+### 简体中文
+
+- **首次换肤**　每个 macOS 账户首次正常启动时，先保存原有皮肤文件，再在内存中应用深浅色玻璃配色。默认竖排。已用本项目成套内置配色的用户保留原布局。
+- **备份范围**　只复制已有的 `squirrel.custom.yaml`、`squirrel.yaml` 和 `build/squirrel.yaml`，存放在 `~/Library/Application Support/Squirrel Liquid Glass/FirstLaunch/`。后续重启或覆盖安装不会覆盖该备份。备份或校验失败时跳过换肤。原 App、输入方案、词库和模型需另行备份。
+- **恢复外观**　自动换肤期间可在输入法菜单选择「恢复原有皮肤」。程序立即使用当前用户配置，保留安装后所做的修改。手动更换配色名并重新部署也会停止自动换肤。[恢复步骤](README.md#如何恢复)
+- **保护配置**　部署时优先使用用户目录中同名的 `default.yaml`、`squirrel.yaml` 与 `*.schema.yaml`。沿用原有词库、方案、快捷键、应用设置和学习记录。Rime 仍会更新缓存与运行记录。
+- **安装修复**　改用应用的实际路径注册输入源，在当前登录用户的会话中执行注册，不再以管理员身份在已签名应用内构建数据。安装会替换原程序，完成后请注销再登录。
+- **保持不变**　沿用 1.1.2.1 的横竖排玻璃配色、官方鼠须管 1.1.2 的 librime 1.16.0、基础方案与插件。安装包未附带白霜、万象或个人数据。
+
+### 繁體中文
+
+- **首次套用佈景主題**　每個 macOS 帳號第一次正常啟動時，先備份原有檔案，再於記憶體中套用淺色與深色玻璃配色。預設為直排，原本已使用本專案成套內建配色的使用者會保留原有排列方式。
+- **備份範圍**　僅複製已存在的 `squirrel.custom.yaml`、`squirrel.yaml` 和 `build/squirrel.yaml`，存放在 `~/Library/Application Support/Squirrel Liquid Glass/FirstLaunch/`。重新啟動或覆蓋安裝不會覆寫備份。若備份或驗證失敗，便略過自動切換。原 App、輸入方案、詞庫與模型須另行備份。
+- **還原外觀**　自動套用期間，可在輸入法選單選取「還原原有佈景主題」。程式會立即讀取目前的使用者設定，保留安裝後所做的變更。手動更換配色名稱並重新部署也會停用自動切換。[還原步驟](README.zh-Hant.md#如何還原)
+- **保留設定**　部署時優先採用使用者資料夾內同名的 `default.yaml`、`squirrel.yaml` 與 `*.schema.yaml`。沿用原有的詞庫、方案、快速鍵、App 設定與學習紀錄。Rime 仍會更新快取與執行紀錄。
+- **安裝修正**　依照 App 的實際路徑，在目前登入的使用者環境中註冊輸入來源，不再以管理者身分於已簽署的 App 內建置資料。安裝會取代原程式，完成後請登出再登入。
+- **維持不變**　沿用 1.1.2.1 的直排與橫排玻璃配色，以及官方鼠鬚管 1.1.2 的 librime 1.16.0、基本方案與外掛模組。套件未附白霜、萬象或個人資料。
+
+## [1.1.2.1](https://github.com/roverdogee/squirrel-liquid-glass/releases/tag/v1.1.2.1) · 2026-12-31
+
+首次提供基于官方鼠须管 1.1.2 的完整通用安装包，支持原生 Liquid Glass、横竖排与深浅色配色，可调整玻璃层不透明度及描边。此版本没有首次备份或菜单恢复功能。
+
+首次提供以官方鼠鬚管 1.1.2 為基礎的通用安裝套件，支援原生 Liquid Glass、直排與橫排、深色與淺色配色，可調整玻璃層不透明度與框線。此版本未提供首次備份或選單還原功能。
+
+---
+
+# 上游鼠须管更新日志 · 上游鼠鬚管更新紀錄
+
+以下保留 [rime/squirrel](https://github.com/rime/squirrel) 的原始版本记录。
+
 <a name="1.1.2"></a>
 ## 1.1.2 (2026-01-13)
 

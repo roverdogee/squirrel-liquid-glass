@@ -245,10 +245,20 @@ final class SquirrelInputController: IMKInputController {
     menu.addItem(sync)
     menu.addItem(logDir)
     menu.addItem(setting)
+    if NSApp.squirrelAppDelegate.canRestoreSkin {
+      let item = NSMenuItem(title: NSLocalizedString("Restore my theme", comment: "Menu item"),
+                            action: #selector(restoreSkin), keyEquivalent: "")
+      item.target = self
+      menu.addItem(item)
+    }
     menu.addItem(wiki)
     menu.addItem(update)
 
     return menu
+  }
+
+  @objc func restoreSkin() {
+    NSApp.squirrelAppDelegate.restoreSkin(schemaID: schemaId)
   }
 
   @objc func deploy() {

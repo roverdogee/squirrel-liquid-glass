@@ -1,4 +1,4 @@
-Squirrel Liquid Glass 1.1.2.1  |  2026-12-31
+Squirrel Liquid Glass 1.1.2.2  |  2026-12-31
 独立社区构建 / Independent community build
 
 Base: Squirrel 1.1.2, Rime developers, GPL v3. See LICENSE.txt and README.md.
@@ -8,8 +8,9 @@ https://github.com/rime/squirrel/blob/0cd71a6130a5866b0ae6ba0494929ebdc8211194/s
 
 Changes by roverdogee: backport the glass background on macOS 26 and later,
 separate background opacity from text, add border line width control,
-set the version to 1.1.2.1 and supply light and dark glass themes in two layouts.
-See the accompanying source archive and LiquidGlass-1.1.2.1.patch for the changes.
+set the version to 1.1.2.2 and supply light and dark glass themes in two layouts.
+Version 1.1.2.2 adds a per-user skin backup, an in-memory theme override and a restore command.
+See the accompanying source and GlassTests for implementation details.
 The installer uses Squirrel's original input source identifier and upgrade path.
 
 Public theme: Squirrel Liquid Glass (GPL v3)

@@ -15,6 +15,37 @@ final class SquirrelConfig {
   private var config: RimeConfig = .init()
   private var baseConfig: SquirrelConfig?
 
+  private var firstRunPalette: SquirrelConfig?
+  var glassPalette: SquirrelConfig? { firstRunPalette ?? baseConfig?.glassPalette }
+
+  func applyInitialAppearance(_ state: GlassFirstLaunch, bundle: URL) throws -> Bool {
+    let light = getString("style/color_scheme")
+    let dark = getString("style/color_scheme_dark")
+    guard try state.keepAppearance(light: light, dark: dark) else { return false }
+    let defaults = ["squirrel_glass_vertical", "squirrel_glass_horizontal"]
+    if let light, defaults.contains(light), dark == nil || dark == light + "_dark",
+       has(section: "preset_color_schemes/" + light) {
+      // Already using the bundled themes. Respect existing layout and custom palette values.
+      return false
+    }
+    try useBundledGlass(at: bundle.appendingPathComponent("squirrel.yaml"))
+    return true
+  }
+
+  // Parse the bundled presets into a separate, memory-only RimeConfig.
+  // Never write to the user's configuration, including per-app options.
+  func useBundledGlass(at url: URL) throws {
+    let palette = SquirrelConfig()
+    let yaml = try String(contentsOf: url, encoding: .utf8)
+    let loaded = rimeAPI.config_load_string(&palette.config, yaml)
+    palette.isOpen = palette.config.ptr != nil
+    guard loaded,
+          palette.has(section: "preset_color_schemes/squirrel_glass_vertical"),
+          palette.has(section: "preset_color_schemes/squirrel_glass_vertical_dark")
+    else { throw CocoaError(.fileReadCorruptFile) }
+    firstRunPalette = palette
+  }
+
   func openBaseConfig() -> Bool {
     close()
     isOpen = rimeAPI.config_open("squirrel", &config)
@@ -31,6 +62,8 @@ final class SquirrelConfig {
   }
 
   func close() {
+    firstRunPalette = nil
+    cache.removeAll()
     if isOpen {
       _ = rimeAPI.config_close(&config)
       baseConfig = nil

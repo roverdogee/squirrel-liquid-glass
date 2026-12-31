@@ -15,9 +15,6 @@ struct SquirrelApp {
   } else {
     try! FileManager.default.url(for: .libraryDirectory, in: .userDomainMask, appropriateFor: nil, create: false).appendingPathComponent("Rime", isDirectory: true)
   }
-  static let appDir = "/Library/Input Library/Squirrel.app".withCString { dir in
-    URL(fileURLWithFileSystemRepresentation: dir, isDirectory: false, relativeTo: nil)
-  }
   static let logDir = FileManager.default.temporaryDirectory.appending(component: "rime.squirrel", directoryHint: .isDirectory)
 
   // swiftlint:disable:next cyclomatic_complexity
@@ -38,7 +35,7 @@ struct SquirrelApp {
           DistributedNotificationCenter.default().postNotificationName(.init("SquirrelReloadNotification"), object: nil)
           return true
         case "--register-input-source", "--install":
-          installer.register()
+          guard installer.register() else { exit(EXIT_FAILURE) }
           return true
         case "--enable-input-source":
           if args.count > 2 {

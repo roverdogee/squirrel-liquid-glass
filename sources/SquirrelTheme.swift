@@ -231,13 +231,16 @@ final class SquirrelTheme {
     let isGlass = lightScheme.map { glassThemes.contains($0) } ?? false
     // A user who selects a different light theme without a dark one keeps stock behaviour.
     let automaticDark = dark && isGlass ? lightScheme.map { $0 + "_dark" } : nil
-    let scheme = config.getString(colorSchemeOption) ?? automaticDark
+    let scheme = config.glassPalette == nil
+      ? (config.getString(colorSchemeOption) ?? automaticDark)
+      : (dark ? "squirrel_glass_vertical_dark" : "squirrel_glass_vertical")
     let glassSelected = scheme.map { glassThemes.contains($0) || glassThemes.map { $0 + "_dark" }.contains($0) } ?? false
     glassAlpha = config.getDouble("style/glass_alpha").map { min(1, max(0, $0)) } ?? (glassSelected ? 0.91 : 1)
     configuredBorderLineWidth = config.getDouble("style/border_line_width").map { max(0, $0) } ?? (glassSelected ? 0.4 : nil)
     if let colorScheme = scheme {
       if colorScheme != "native" {
         native = false
+        let config = config.glassPalette ?? config
         let prefix = "preset_color_schemes/\(colorScheme)"
         colorSpace = .from(name: config.getString("\(prefix)/color_space") ?? "")
         backgroundColor ?= config.getColor("\(prefix)/back_color", inSpace: colorSpace)

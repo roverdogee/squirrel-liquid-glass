@@ -1,21 +1,19 @@
 #!/bin/bash
-set -e
-
-login_user=`/usr/bin/stat -f%Su /dev/console`
-squirrel_app_root="${DSTROOT}/Squirrel.app"
-squirrel_executable="${squirrel_app_root}/Contents/MacOS/Squirrel"
-rime_package_installer="${squirrel_app_root}/Contents/MacOS/rime-install"
-rime_shared_data_path="${squirrel_app_root}/Contents/SharedSupport"
-
-/usr/bin/sudo -u "${login_user}" /usr/bin/killall Squirrel > /dev/null || true
-
-"${squirrel_executable}" --register-input-source
-
-if [ -z "${RIME_NO_PREBUILD}" ]; then
-    pushd "${rime_shared_data_path}" > /dev/null
-    "${squirrel_executable}" --build
-    popd > /dev/null
-fi && (
-    /usr/bin/sudo -u "${login_user}" "${squirrel_executable}" --enable-input-source
-    /usr/bin/sudo -u "${login_user}" "${squirrel_executable}" --select-input-source
-)
+# Preserve the signed bundle. Only the per-user Rime process builds user data.
+set -eu
+login_user="$(/usr/bin/stat -f%Su /dev/console)"
+case "$login_user" in root|loginwindow|_mbsetupuser|"") exit 0 ;; esac
+executable="${DSTROOT}/Squirrel.app/Contents/MacOS/Squirrel"
+# Match the upstream registration flow, but do not run a root deployment
+# inside SharedSupport or install a theme in the administrator's home.
+login_uid="$(/usr/bin/id -u "$login_user")"
+run_as_user() {
+  /bin/launchctl asuser "$login_uid" /usr/bin/sudo -H -u "$login_user" "$@"
+}
+run_as_user /usr/bin/killall Squirrel >/dev/null 2>&1 || true
+if ! run_as_user "$executable" --register-input-source; then
+  echo "Input source registration unavailable. Log out and back in to register Squirrel." >&2
+  exit 0
+fi
+run_as_user "$executable" --enable-input-source
+run_as_user "$executable" --select-input-source

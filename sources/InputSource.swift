@@ -40,15 +40,17 @@ final class SquirrelInstaller {
     return Array(enabledModes)
   }
 
-  func register() {
-    let enabledInputModes = enabledModes()
-    if !enabledInputModes.isEmpty {
-      print("User already registered Squirrel method(s): \(enabledInputModes.map { $0.rawValue })")
-      // Already registered.
-      return
+  // An upgrade can invalidate a cached source even when the mode still
+  // appears enabled. Register the actual bundle in the current GUI session.
+  func register() -> Bool {
+    let url = Bundle.main.bundleURL
+    let status = TISRegisterInputSource(url as CFURL)
+    guard status == noErr else {
+      print("Cannot register input source from \(url.path), OSStatus \(status)")
+      return false
     }
-    TISRegisterInputSource(SquirrelApp.appDir as CFURL)
-    print("Registered input source from \(SquirrelApp.appDir)")
+    print("Registered input source from \(url.path)")
+    return true
   }
 
   func enable(modes: [InputMode] = []) {
@@ -82,7 +84,11 @@ final class SquirrelInstaller {
       if let enabled = getBool(for: inputSource, key: kTISPropertyInputSourceIsEnabled),
          let selectable = getBool(for: inputSource, key: kTISPropertyInputSourceIsSelectCapable),
          let selected = getBool(for: inputSource, key: kTISPropertyInputSourceIsSelected),
-         enabled && selectable && !selected {
+         enabled && selectable {
+        if selected {
+          print("Already selected \(mode.rawValue)")
+          continue
+        }
         let error = TISSelectInputSource(inputSource)
         print("Selection \(error == noErr ? "succeeds" : "fails") for input source: \(mode.rawValue)")
       } else {

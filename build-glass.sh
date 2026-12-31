@@ -50,21 +50,22 @@ mkdir -p "$app/Contents"
 cp -R "$built"/Contents/{Info.plist,MacOS,Resources,SharedSupport,PkgInfo} "$app/Contents/"
 cp -R "$stock/Frameworks" "$app/Contents/"
 cp -p "$stock"/MacOS/{rime-install,rime_dict_manager,rime_deployer} "$app/Contents/MacOS/"
-cp "$root"/{LIQUID-GLASS-NOTICE,LICENSE-librime,LICENSE-Sparkle}.txt "$app/Contents/Resources/"
+install -m 644 "$root"/{LIQUID-GLASS-NOTICE,LICENSE-librime,LICENSE-Sparkle,THIRD-PARTY-NOTICES}.txt "$app/Contents/Resources/"
 for file in "$app/Contents/MacOS/Squirrel" "$app/Contents/Frameworks/librime.1.dylib"; do
     for arch in x86_64 arm64; do
         lipo -archs "$file" | grep -qw "$arch"
     done
 done
-test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Contents/Info.plist")" = '1.1.2.1'
+test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Contents/Info.plist")" = '1.1.2.2'
 test "$(diff -qr "$stock/SharedSupport" "$app/Contents/SharedSupport" | grep -v '/squirrel.yaml and ' || true)" = ""
 cmp data/squirrel.yaml "$app/Contents/SharedSupport/squirrel.yaml"
-cmp scripts/postinstall "$work/stock/Scripts/postinstall"
+cmp "$root/scripts/postinstall" scripts/postinstall
+bash -n scripts/postinstall
 codesign --force --sign - --timestamp=none --entitlements resources/Squirrel.entitlements "$app"
 codesign --verify --deep --strict --all-architectures --verbose=2 "$app"
 out="$root/out"
 mkdir -p "$out"
 pkgbuild --info package/PackageInfo --root "$work/stage" --component-plist package/Squirrel-component.plist \
-    --identifier im.rime.inputmethod.Squirrel --version 1.1.2.1 --install-location '/Library/Input Methods' \
-    --scripts scripts --ownership recommended "$out/Squirrel-Liquid-Glass-1.1.2.1-universal.pkg"
-echo "Package: $out/Squirrel-Liquid-Glass-1.1.2.1-universal.pkg"
+    --identifier im.rime.inputmethod.Squirrel --version 1.1.2.2 --install-location '/Library/Input Methods' \
+    --scripts scripts --ownership recommended "$out/Squirrel-Liquid-Glass-1.1.2.2-universal.pkg"
+echo "Package: $out/Squirrel-Liquid-Glass-1.1.2.2-universal.pkg"

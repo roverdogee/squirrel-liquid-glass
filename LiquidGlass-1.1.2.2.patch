@@ -1,0 +1,956 @@
+diff --git a/Squirrel.xcodeproj/project.pbxproj b/Squirrel.xcodeproj/project.pbxproj
+index becf3ce..d3ae957 100644
+--- a/Squirrel.xcodeproj/project.pbxproj
++++ b/Squirrel.xcodeproj/project.pbxproj
+@@ -79,6 +79,7 @@
+ 		B38E9B952BEAFEFD0036ABEF /* SquirrelInputController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B38E9B942BEAFEFD0036ABEF /* SquirrelInputController.swift */; };
+ 		B39771232BECEA150093A49B /* MacOSKeyCodes.swift in Sources */ = {isa = PBXBuildFile; fileRef = B39771222BECEA150093A49B /* MacOSKeyCodes.swift */; };
+ 		B39771252BED899F0093A49B /* SquirrelConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = B39771242BED899F0093A49B /* SquirrelConfig.swift */; };
++		48A3249E1E4725AA1042D403 /* GlassFirstLaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48A3249E1E4725AA1042D402 /* GlassFirstLaunch.swift */; };
+ 		B39771272BED9B250093A49B /* SquirrelTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B39771262BED9B250093A49B /* SquirrelTheme.swift */; };
+ 		B39771292BEDAF4A0093A49B /* SquirrelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B39771282BEDAF4A0093A49B /* SquirrelView.swift */; };
+ 		B397712B2BEE4C160093A49B /* SquirrelPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B397712A2BEE4C160093A49B /* SquirrelPanel.swift */; };
+@@ -286,6 +287,7 @@
+ 		B38E9B942BEAFEFD0036ABEF /* SquirrelInputController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SquirrelInputController.swift; path = sources/SquirrelInputController.swift; sourceTree = "<group>"; };
+ 		B39771222BECEA150093A49B /* MacOSKeyCodes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MacOSKeyCodes.swift; path = sources/MacOSKeyCodes.swift; sourceTree = "<group>"; };
+ 		B39771242BED899F0093A49B /* SquirrelConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SquirrelConfig.swift; path = sources/SquirrelConfig.swift; sourceTree = "<group>"; };
++		48A3249E1E4725AA1042D402 /* GlassFirstLaunch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GlassFirstLaunch.swift; path = sources/GlassFirstLaunch.swift; sourceTree = "<group>"; };
+ 		B39771262BED9B250093A49B /* SquirrelTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SquirrelTheme.swift; path = sources/SquirrelTheme.swift; sourceTree = "<group>"; };
+ 		B39771282BEDAF4A0093A49B /* SquirrelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SquirrelView.swift; path = sources/SquirrelView.swift; sourceTree = "<group>"; };
+ 		B397712A2BEE4C160093A49B /* SquirrelPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SquirrelPanel.swift; path = sources/SquirrelPanel.swift; sourceTree = "<group>"; };
+@@ -326,6 +328,7 @@
+ 				B397712A2BEE4C160093A49B /* SquirrelPanel.swift */,
+ 				B39771282BEDAF4A0093A49B /* SquirrelView.swift */,
+ 				B39771242BED899F0093A49B /* SquirrelConfig.swift */,
++				48A3249E1E4725AA1042D402 /* GlassFirstLaunch.swift */,
+ 				B35D2FE72BF00839009D156B /* BridgingFunctions.swift */,
+ 				B38E9B8F2BE9AE1E0036ABEF /* Squirrel-Bridging-Header.h */,
+ 			);
+@@ -583,6 +586,7 @@
+ 				B39771292BEDAF4A0093A49B /* SquirrelView.swift in Sources */,
+ 				B38E9B952BEAFEFD0036ABEF /* SquirrelInputController.swift in Sources */,
+ 				B39771252BED899F0093A49B /* SquirrelConfig.swift in Sources */,
++				48A3249E1E4725AA1042D403 /* GlassFirstLaunch.swift in Sources */,
+ 				B397712F2BEECBED0093A49B /* Main.swift in Sources */,
+ 				B397712D2BEEB39D0093A49B /* InputSource.swift in Sources */,
+ 				B397712B2BEE4C160093A49B /* SquirrelPanel.swift in Sources */,
+@@ -606,7 +610,7 @@
+ 				CODE_SIGN_ENTITLEMENTS = resources/Squirrel.entitlements;
+ 				COMBINE_HIDPI_IMAGES = YES;
+ 				COPY_PHASE_STRIP = NO;
+-				CURRENT_PROJECT_VERSION = 1.1.2;
++				CURRENT_PROJECT_VERSION = 1.1.2.2;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				FRAMEWORK_SEARCH_PATHS = (
+ 					"$(inherited)",
+@@ -662,7 +666,7 @@
+ 				CLANG_ENABLE_OBJC_ARC = YES;
+ 				CODE_SIGN_ENTITLEMENTS = resources/Squirrel.entitlements;
+ 				COMBINE_HIDPI_IMAGES = YES;
+-				CURRENT_PROJECT_VERSION = 1.1.2;
++				CURRENT_PROJECT_VERSION = 1.1.2.2;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				FRAMEWORK_SEARCH_PATHS = (
+ 					"$(inherited)",
+diff --git a/data/squirrel.yaml b/data/squirrel.yaml
+index 40227de..8b57af8 100644
+--- a/data/squirrel.yaml
++++ b/data/squirrel.yaml
+@@ -1,7 +1,7 @@
+ # Squirrel settings
+ # encoding: utf-8
+ 
+-config_version: '1.0'
++config_version: '1.1.2.1'
+ 
+ # options: last | default | _custom_
+ # last: the last used latin keyboard layout
+@@ -16,7 +16,11 @@ chord_duration: 0.1  # seconds
+ show_notifications_when: appropriate
+ 
+ style:
+-  color_scheme: native
++  # Squirrel Liquid Glass · 2026-12-31. The matching dark preset is automatic.
++  color_scheme: squirrel_glass_vertical
++  # Optional overrides for the glass layer and the border width in points
++  # glass_alpha: 0.91
++  # border_line_width: 0.4
+   # Optional: define both light and dark color schemes to match system appearance
+   #color_scheme: solarized_light
+   #color_scheme_dark: solarized_dark
+@@ -64,7 +68,158 @@ style:
+   #comment_font_face: 'Avenir'
+   #comment_font_point: 16
+ 
++# Squirrel Liquid Glass · GPL-3.0 · https://github.com/roverdogee/squirrel-liquid-glass
++# Adapted from Lufs X's macos12_light, https://github.com/LufsX/rime
++# 2026-12-31 · revised background, highlight, shape, typography and two layouts
+ preset_color_schemes:
++  squirrel_glass_vertical:
++    name: "Liquid Glass · 竖排 / 直式"
++    author: "roverdogee · based on macos12_light by Lufs X"
++    candidate_list_layout: stacked
++    text_orientation: horizontal
++    candidate_format: "[label]\u2004[candidate] [comment]"
++    font_face: ""
++    font_point: 15
++    label_font_face: ""
++    label_font_point: 12
++    comment_font_face: ""
++    comment_font_point: 13
++    corner_radius: 10
++    hilited_corner_radius: 7
++    border_width: -2
++    border_height: -2
++    line_spacing: 8
++    spacing: 8
++    shadow_size: 0
++    alpha: 1.0
++    translucency: true
++    mutual_exclusive: true
++    color_space: display_p3
++    # AABBGGRR · warm white over Squirrel's blur, with a deep blue selection
++    back_color: 0x3DF8FAFC
++    border_color: 0x1AFFFFFF
++    candidate_text_color: 0xD9000000
++    comment_text_color: 0x73000000
++    label_color: 0x66000000
++    hilited_candidate_back_color: 0xEBD8660A
++    hilited_candidate_text_color: 0xFFFFFFFF
++    hilited_comment_text_color: 0xCCFFFFFF
++    hilited_candidate_label_color: 0xE6FFFFFF
++    text_color: 0xD9000000
++    hilited_text_color: 0xD9000000
++    hilited_back_color: 0x00FFFFFF
++
++  squirrel_glass_horizontal:
++    name: "Liquid Glass · 横排 / 橫式"
++    author: "roverdogee · based on macos12_light by Lufs X"
++    candidate_list_layout: linear
++    text_orientation: horizontal
++    candidate_format: "[label]\u2004[candidate] [comment]"
++    font_face: ""
++    font_point: 15
++    label_font_face: ""
++    label_font_point: 12
++    comment_font_face: ""
++    comment_font_point: 13
++    corner_radius: 10
++    hilited_corner_radius: 7
++    border_width: -2
++    border_height: -2
++    line_spacing: 1
++    spacing: 8
++    shadow_size: 0
++    alpha: 1.0
++    translucency: true
++    mutual_exclusive: true
++    color_space: display_p3
++    # AABBGGRR · warm white over Squirrel's blur, with a deep blue selection
++    back_color: 0x3DF8FAFC
++    border_color: 0x1AFFFFFF
++    candidate_text_color: 0xD9000000
++    comment_text_color: 0x73000000
++    label_color: 0x66000000
++    hilited_candidate_back_color: 0xEBD8660A
++    hilited_candidate_text_color: 0xFFFFFFFF
++    hilited_comment_text_color: 0xCCFFFFFF
++    hilited_candidate_label_color: 0xE6FFFFFF
++    text_color: 0xD9000000
++    hilited_text_color: 0xD9000000
++    hilited_back_color: 0x00FFFFFF
++
++  squirrel_glass_vertical_dark:
++    name: "Liquid Glass Dark · 竖排 / 直式"
++    author: "roverdogee · based on macos12_light by Lufs X"
++    candidate_list_layout: stacked
++    text_orientation: horizontal
++    candidate_format: "[label]\u2004[candidate] [comment]"
++    font_face: ""
++    font_point: 15
++    label_font_face: ""
++    label_font_point: 12
++    comment_font_face: ""
++    comment_font_point: 13
++    corner_radius: 10
++    hilited_corner_radius: 7
++    border_width: -2
++    border_height: -2
++    line_spacing: 8
++    spacing: 8
++    shadow_size: 0
++    alpha: 1.0
++    translucency: true
++    mutual_exclusive: true
++    color_space: display_p3
++    # AABBGGRR · charcoal over Squirrel's blur, with a deep blue selection
++    back_color: 0x59241C15
++    border_color: 0x1AFFFFFF
++    candidate_text_color: 0xF2FFFFFF
++    comment_text_color: 0xA6FFFFFF
++    label_color: 0x99FFFFFF
++    hilited_candidate_back_color: 0xEBD8660A
++    hilited_candidate_text_color: 0xFFFFFFFF
++    hilited_comment_text_color: 0xCCFFFFFF
++    hilited_candidate_label_color: 0xE6FFFFFF
++    text_color: 0xF2FFFFFF
++    hilited_text_color: 0xF2FFFFFF
++    hilited_back_color: 0x00FFFFFF
++
++  squirrel_glass_horizontal_dark:
++    name: "Liquid Glass Dark · 横排 / 橫式"
++    author: "roverdogee · based on macos12_light by Lufs X"
++    candidate_list_layout: linear
++    text_orientation: horizontal
++    candidate_format: "[label]\u2004[candidate] [comment]"
++    font_face: ""
++    font_point: 15
++    label_font_face: ""
++    label_font_point: 12
++    comment_font_face: ""
++    comment_font_point: 13
++    corner_radius: 10
++    hilited_corner_radius: 7
++    border_width: -2
++    border_height: -2
++    line_spacing: 1
++    spacing: 8
++    shadow_size: 0
++    alpha: 1.0
++    translucency: true
++    mutual_exclusive: true
++    color_space: display_p3
++    # AABBGGRR · charcoal over Squirrel's blur, with a deep blue selection
++    back_color: 0x59241C15
++    border_color: 0x1AFFFFFF
++    candidate_text_color: 0xF2FFFFFF
++    comment_text_color: 0xA6FFFFFF
++    label_color: 0x99FFFFFF
++    hilited_candidate_back_color: 0xEBD8660A
++    hilited_candidate_text_color: 0xFFFFFFFF
++    hilited_comment_text_color: 0xCCFFFFFF
++    hilited_candidate_label_color: 0xE6FFFFFF
++    text_color: 0xF2FFFFFF
++    hilited_text_color: 0xF2FFFFFF
++    hilited_back_color: 0x00FFFFFF
++
+   native:
+     name: 系統配色
+ 
+diff --git a/resources/Localizable.xcstrings b/resources/Localizable.xcstrings
+index eb96d08..95d6749 100644
+--- a/resources/Localizable.xcstrings
++++ b/resources/Localizable.xcstrings
+@@ -1,6 +1,23 @@
+ {
+   "sourceLanguage" : "en",
+   "strings" : {
++    "Restore my theme" : {
++      "comment" : "Menu item",
++      "localizations" : {
++        "zh-Hans" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "恢复原有皮肤"
++          }
++        },
++        "zh-Hant" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "還原原有佈景主題"
++          }
++        }
++      }
++    },
+     "A new update is available" : {
+       "comment" : "Update",
+       "localizations" : {
+diff --git a/scripts/postinstall b/scripts/postinstall
+index 7ef6cb9..da4d534 100755
+--- a/scripts/postinstall
++++ b/scripts/postinstall
+@@ -1,21 +1,19 @@
+ #!/bin/bash
+-set -e
+-
+-login_user=`/usr/bin/stat -f%Su /dev/console`
+-squirrel_app_root="${DSTROOT}/Squirrel.app"
+-squirrel_executable="${squirrel_app_root}/Contents/MacOS/Squirrel"
+-rime_package_installer="${squirrel_app_root}/Contents/MacOS/rime-install"
+-rime_shared_data_path="${squirrel_app_root}/Contents/SharedSupport"
+-
+-/usr/bin/sudo -u "${login_user}" /usr/bin/killall Squirrel > /dev/null || true
+-
+-"${squirrel_executable}" --register-input-source
+-
+-if [ -z "${RIME_NO_PREBUILD}" ]; then
+-    pushd "${rime_shared_data_path}" > /dev/null
+-    "${squirrel_executable}" --build
+-    popd > /dev/null
+-fi && (
+-    /usr/bin/sudo -u "${login_user}" "${squirrel_executable}" --enable-input-source
+-    /usr/bin/sudo -u "${login_user}" "${squirrel_executable}" --select-input-source
+-)
++# Preserve the signed bundle. Only the per-user Rime process builds user data.
++set -eu
++login_user="$(/usr/bin/stat -f%Su /dev/console)"
++case "$login_user" in root|loginwindow|_mbsetupuser|"") exit 0 ;; esac
++executable="${DSTROOT}/Squirrel.app/Contents/MacOS/Squirrel"
++# Match the upstream registration flow, but do not run a root deployment
++# inside SharedSupport or install a theme in the administrator's home.
++login_uid="$(/usr/bin/id -u "$login_user")"
++run_as_user() {
++  /bin/launchctl asuser "$login_uid" /usr/bin/sudo -H -u "$login_user" "$@"
++}
++run_as_user /usr/bin/killall Squirrel >/dev/null 2>&1 || true
++if ! run_as_user "$executable" --register-input-source; then
++  echo "Input source registration unavailable. Log out and back in to register Squirrel." >&2
++  exit 0
++fi
++run_as_user "$executable" --enable-input-source
++run_as_user "$executable" --select-input-source
+diff --git a/sources/GlassFirstLaunch.swift b/sources/GlassFirstLaunch.swift
+new file mode 100644
+index 0000000..3baefcf
+--- /dev/null
++++ b/sources/GlassFirstLaunch.swift
+@@ -0,0 +1,289 @@
++import Foundation
++import Darwin
++import CryptoKit
++
++/// Snapshots the original appearance files once. The active user directory is read-only here.
++struct GlassFirstLaunch {
++  let userDir: URL
++  let supportDir: URL
++  var backupURL: URL { supportDir.appendingPathComponent("FirstLaunch", isDirectory: true) }
++
++  private static let names = ["squirrel.custom.yaml", "squirrel.yaml", "build/squirrel.yaml"]
++  private static let manifest = ".manifest-v1"
++  private static let restored = ".restored-v1"
++  private static let directoryFlags = O_RDONLY | O_DIRECTORY | O_CLOEXEC
++  private static let maxBytes = 16 * 1024 * 1024
++  private typealias Files = [String: Data]
++  private enum Failure: Error { case unsafeFile, incompleteBackup, changedDuringCopy }
++
++  init(userDir: URL, supportDir: URL) {
++    self.userDir = userDir
++    self.supportDir = supportDir
++  }
++
++  /// Missing files are recorded by omission in the manifest, even when all three are absent.
++  func prepare() throws -> Bool {
++    let root = try support()
++    defer { close(root) }
++    if try disabled(root) { return false }
++    let destination = backupURL.lastPathComponent
++    if let old = try folder(root, destination, ownerOnly: true) {
++      defer { close(old) }
++      try verify(old)
++      return true
++    }
++
++    let original = try snapshot()
++    let temporary = ".backup-" + UUID().uuidString
++    guard mkdirat(root, temporary, 0o700) == 0 else { throw systemError() }
++    guard let stage = try folder(root, temporary, ownerOnly: true) else { throw Failure.incompleteBackup }
++    var published = false
++    defer {
++      if !published {
++        if let build = try? folder(stage, "build", ownerOnly: true) {
++          unlinkat(build, "squirrel.yaml", 0)
++          close(build)
++          unlinkat(stage, "build", AT_REMOVEDIR)
++        }
++        for name in ["squirrel.yaml", "squirrel.custom.yaml", Self.manifest] { unlinkat(stage, name, 0) }
++        unlinkat(root, temporary, AT_REMOVEDIR)
++      }
++      close(stage)
++    }
++    for (name, bytes) in original {
++      if name == "build/squirrel.yaml" {
++        guard mkdirat(stage, "build", 0o700) == 0 else { throw systemError() }
++        guard let build = try folder(stage, "build", ownerOnly: true) else { throw Failure.incompleteBackup }
++        defer { close(build) }
++        try put(bytes, "squirrel.yaml", in: build)
++      } else {
++        try put(bytes, name, in: stage)
++      }
++    }
++    try put(JSONEncoder().encode(digests(original)), Self.manifest, in: stage)
++    try verify(stage)
++    guard try snapshot() == original else { throw Failure.changedDuringCopy }
++    guard renameatx_np(root, temporary, root, destination, UInt32(RENAME_EXCL)) == 0 else {
++      throw systemError()
++    }
++    published = true
++    return true
++  }
++
++  /// Disable the runtime override permanently. User edits always stay in place.
++  func restore() throws {
++    let root = try support()
++    defer { close(root) }
++    if try disabled(root) { return }
++    try put(Data(), Self.restored, in: root)
++  }
++
++  private func disabled(_ root: Int32) throws -> Bool {
++    try readFile(root, Self.restored, ownerOnly: true) != nil
++  }
++
++  private func snapshot() throws -> Files {
++    guard let user = try folder(AT_FDCWD, path(userDir), ownerOnly: false) else { return [:] }
++    defer { close(user) }
++    return try contents(user, ownerOnly: false)
++  }
++
++  private func contents(_ dir: Int32, ownerOnly: Bool) throws -> Files {
++    var files: Files = [:]
++    for name in Self.names where !name.contains("/") {
++      files[name] = try readFile(dir, name, ownerOnly: ownerOnly)
++    }
++    if let build = try folder(dir, "build", ownerOnly: ownerOnly) {
++      defer { close(build) }
++      files["build/squirrel.yaml"] = try readFile(build, "squirrel.yaml", ownerOnly: ownerOnly)
++    }
++    return files
++  }
++
++  private func digests(_ files: Files) -> [String: Data] {
++    files.mapValues { Data(SHA256.hash(data: $0)) }
++  }
++
++  private func verify(_ dir: Int32) throws {
++    guard let manifest = try readFile(dir, Self.manifest, ownerOnly: true),
++          try JSONDecoder().decode([String: Data].self, from: manifest) == digests(contents(dir, ownerOnly: true))
++    else { throw Failure.incompleteBackup }
++  }
++
++  private func path(_ url: URL) throws -> String {
++    guard url.isFileURL, !url.pathComponents.contains("..") else { throw Failure.unsafeFile }
++    // Normalize only macOS's built-in aliases, never resolve a user-supplied symlink.
++    let value = url.path
++    return value.hasPrefix("/var/") || value.hasPrefix("/tmp/") ? "/private" + value : value
++  }
++
++  private func support() throws -> Int32 {
++    let parent = open(try path(supportDir.deletingLastPathComponent()), Self.directoryFlags | O_NOFOLLOW_ANY)
++    guard parent >= 0 else { throw systemError() }
++    defer { close(parent) }
++    let name = supportDir.lastPathComponent
++    guard name != ".", name != "..", !name.isEmpty, !name.contains("/") else { throw Failure.unsafeFile }
++    if mkdirat(parent, name, 0o700) != 0 && errno != EEXIST { throw systemError() }
++    guard let fd = try folder(parent, name, ownerOnly: false) else { throw Failure.unsafeFile }
++    // Serialize simultaneous input-method launches and restore, without placing lock files in Rime.
++    guard flock(fd, LOCK_EX) == 0 else {
++      let error = systemError()
++      close(fd)
++      throw error
++    }
++    return fd
++  }
++
++  private func folder(_ parent: Int32, _ name: String, ownerOnly: Bool) throws -> Int32? {
++    let fd = openat(parent, name, Self.directoryFlags | O_NOFOLLOW_ANY)
++    if fd < 0 && errno == ENOENT { return nil }
++    guard fd >= 0 else { throw systemError() }
++    do {
++      _ = try check(fd, directory: true, ownerOnly: ownerOnly)
++      return fd
++    } catch {
++      close(fd)
++      throw error
++    }
++  }
++
++  private func check(_ fd: Int32, directory: Bool, ownerOnly: Bool) throws -> stat {
++    var info = stat()
++    guard fstat(fd, &info) == 0 else { throw systemError() }
++    let forbidden: mode_t = ownerOnly ? 0o7077 : 0o7022
++    guard info.st_uid == geteuid(), info.st_mode & forbidden == 0,
++          info.st_mode & S_IFMT == (directory ? S_IFDIR : S_IFREG),
++          directory || (info.st_nlink == 1 && info.st_mode & 0o5111 == 0 &&
++                        info.st_mode & 0o400 != 0 && info.st_size >= 0 && info.st_size <= Self.maxBytes)
++    else { throw Failure.unsafeFile }
++    return info
++  }
++
++  private func readFile(_ parent: Int32, _ name: String, ownerOnly: Bool) throws -> Data? {
++    let fd = openat(parent, name, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC)
++    if fd < 0 && errno == ENOENT { return nil }
++    guard fd >= 0 else { throw systemError() }
++    defer { close(fd) }
++    let before = try check(fd, directory: false, ownerOnly: ownerOnly)
++    var result = Data()
++    var bytes = [UInt8](repeating: 0, count: 65536)
++    while true {
++      let count = read(fd, &bytes, bytes.count)
++      if count < 0 && errno == EINTR { continue }
++      guard count >= 0 else { throw systemError() }
++      if count == 0 { break }
++      guard result.count + count <= Self.maxBytes else { throw Failure.unsafeFile }
++      result.append(bytes, count: count)
++    }
++    let after = try check(fd, directory: false, ownerOnly: ownerOnly)
++    guard result.count == before.st_size, before.st_size == after.st_size,
++          before.st_ctimespec.tv_sec == after.st_ctimespec.tv_sec,
++          before.st_ctimespec.tv_nsec == after.st_ctimespec.tv_nsec else { throw Failure.changedDuringCopy }
++    return result
++  }
++
++  private func put(_ bytes: Data, _ name: String, in parent: Int32) throws {
++    let fd = openat(parent, name, O_WRONLY | O_NOFOLLOW | O_CLOEXEC | O_CREAT | O_EXCL, 0o600)
++    guard fd >= 0 else { throw systemError() }
++    defer { close(fd) }
++    try bytes.withUnsafeBytes { buffer in
++      var offset = 0
++      while offset < buffer.count {
++        let count = write(fd, buffer.baseAddress!.advanced(by: offset), buffer.count - offset)
++        if count < 0 && errno == EINTR { continue }
++        guard count > 0 else { throw systemError() }
++        offset += count
++      }
++    }
++    guard fsync(fd) == 0 else { throw systemError() }
++  }
++
++  private func systemError() -> POSIXError {
++    POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)
++  }
++}
++
++extension GlassFirstLaunch {
++  // Remember only the resolved palette names. A user's later theme choice wins,
++  // including when the user subsequently switches back to their original theme.
++  func keepAppearance(light: String?, dark: String?) throws -> Bool {
++    struct Choice: Codable, Equatable {
++      let light: String?
++      let dark: String?
++    }
++    let root = try support()
++    defer { close(root) }
++    if try disabled(root) { return false }
++    guard let dir = try folder(root, backupURL.lastPathComponent, ownerOnly: true) else {
++      throw Failure.incompleteBackup
++    }
++    defer { close(dir) }
++    try verify(dir)
++    let choice = Choice(light: light, dark: dark)
++    let original = ".selection-v1"
++    if let bytes = try readFile(root, original, ownerOnly: true) {
++      if try JSONDecoder().decode(Choice.self, from: bytes) != choice {
++        try put(Data(), Self.restored, in: root)
++        return false
++      }
++    } else {
++      try put(JSONEncoder().encode(choice), original, in: root)
++    }
++    return true
++  }
++}
++
++// librime can move an older, same-named user YAML into trash during maintenance.
++// Hide only those bundled defaults from the deployer. The user directory remains
++// the normal source of truth, and no part of the signed bundle is edited.
++final class RimeSharedFiles {
++  private let bundled: URL
++  private let user: URL
++  private let fm = FileManager.default
++  private var temporary: URL?
++  private(set) var url: URL
++
++  init(bundled: URL, user: URL) {
++    self.bundled = bundled
++    self.user = user
++    url = bundled
++  }
++
++  func refresh() throws {
++    let names = try fm.contentsOfDirectory(atPath: bundled.path)
++    let hidden = Set(names.filter { name in
++      (name == "default.yaml" || name == "squirrel.yaml" || name.hasSuffix(".schema.yaml")) &&
++        fm.fileExists(atPath: user.appendingPathComponent(name).path)
++    })
++    if hidden.isEmpty {
++      clean()
++      return
++    }
++    let dir = fm.temporaryDirectory.appendingPathComponent("squirrel-shared-" + UUID().uuidString, isDirectory: true)
++    try fm.createDirectory(at: dir, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
++    do {
++      for name in names where !hidden.contains(name) {
++        try fm.createSymbolicLink(at: dir.appendingPathComponent(name),
++                                  withDestinationURL: bundled.appendingPathComponent(name))
++      }
++      // A newly-created view must not trigger a rebuild on every login.
++      if let date = try fm.attributesOfItem(atPath: bundled.path)[.modificationDate] as? Date {
++        try fm.setAttributes([.modificationDate: date], ofItemAtPath: dir.path)
++      }
++    } catch {
++      try? fm.removeItem(at: dir)
++      throw error
++    }
++    clean()
++    temporary = dir
++    url = dir
++  }
++
++  private func clean() {
++    if let temporary { try? fm.removeItem(at: temporary) }
++    temporary = nil
++    url = bundled
++  }
++
++  deinit { clean() }
++}
+diff --git a/sources/InputSource.swift b/sources/InputSource.swift
+index a0c80ad..bbb4c09 100644
+--- a/sources/InputSource.swift
++++ b/sources/InputSource.swift
+@@ -40,15 +40,17 @@ final class SquirrelInstaller {
+     return Array(enabledModes)
+   }
+ 
+-  func register() {
+-    let enabledInputModes = enabledModes()
+-    if !enabledInputModes.isEmpty {
+-      print("User already registered Squirrel method(s): \(enabledInputModes.map { $0.rawValue })")
+-      // Already registered.
+-      return
++  // An upgrade can invalidate a cached source even when the mode still
++  // appears enabled. Register the actual bundle in the current GUI session.
++  func register() -> Bool {
++    let url = Bundle.main.bundleURL
++    let status = TISRegisterInputSource(url as CFURL)
++    guard status == noErr else {
++      print("Cannot register input source from \(url.path), OSStatus \(status)")
++      return false
+     }
+-    TISRegisterInputSource(SquirrelApp.appDir as CFURL)
+-    print("Registered input source from \(SquirrelApp.appDir)")
++    print("Registered input source from \(url.path)")
++    return true
+   }
+ 
+   func enable(modes: [InputMode] = []) {
+@@ -82,7 +84,11 @@ final class SquirrelInstaller {
+       if let enabled = getBool(for: inputSource, key: kTISPropertyInputSourceIsEnabled),
+          let selectable = getBool(for: inputSource, key: kTISPropertyInputSourceIsSelectCapable),
+          let selected = getBool(for: inputSource, key: kTISPropertyInputSourceIsSelected),
+-         enabled && selectable && !selected {
++         enabled && selectable {
++        if selected {
++          print("Already selected \(mode.rawValue)")
++          continue
++        }
+         let error = TISSelectInputSource(inputSource)
+         print("Selection \(error == noErr ? "succeeds" : "fails") for input source: \(mode.rawValue)")
+       } else {
+diff --git a/sources/Main.swift b/sources/Main.swift
+index dca533b..6480cd8 100644
+--- a/sources/Main.swift
++++ b/sources/Main.swift
+@@ -15,9 +15,6 @@ struct SquirrelApp {
+   } else {
+     try! FileManager.default.url(for: .libraryDirectory, in: .userDomainMask, appropriateFor: nil, create: false).appendingPathComponent("Rime", isDirectory: true)
+   }
+-  static let appDir = "/Library/Input Library/Squirrel.app".withCString { dir in
+-    URL(fileURLWithFileSystemRepresentation: dir, isDirectory: false, relativeTo: nil)
+-  }
+   static let logDir = FileManager.default.temporaryDirectory.appending(component: "rime.squirrel", directoryHint: .isDirectory)
+ 
+   // swiftlint:disable:next cyclomatic_complexity
+@@ -38,7 +35,7 @@ struct SquirrelApp {
+           DistributedNotificationCenter.default().postNotificationName(.init("SquirrelReloadNotification"), object: nil)
+           return true
+         case "--register-input-source", "--install":
+-          installer.register()
++          guard installer.register() else { exit(EXIT_FAILURE) }
+           return true
+         case "--enable-input-source":
+           if args.count > 2 {
+diff --git a/sources/SquirrelApplicationDelegate.swift b/sources/SquirrelApplicationDelegate.swift
+index c603760..3005c3d 100644
+--- a/sources/SquirrelApplicationDelegate.swift
++++ b/sources/SquirrelApplicationDelegate.swift
+@@ -122,7 +122,21 @@ final class SquirrelApplicationDelegate: NSObject, NSApplicationDelegate, SPUSta
+     }
+   }
+ 
++  private let firstLaunch = GlassFirstLaunch(
++    userDir: SquirrelApp.userDir,
++    supportDir: SquirrelApp.userDir.deletingLastPathComponent()
++      .appendingPathComponent("Application Support/Squirrel Liquid Glass", isDirectory: true))
++  private let sharedFiles = RimeSharedFiles(bundled: Bundle.main.sharedSupportURL!, user: SquirrelApp.userDir)
++  private var mayApplyGlass = false
++  var canRestoreSkin: Bool { config?.glassPalette != nil }
++
++  // Only the input method process enters setupRime. Installer, build and help
++  // invocations must not create a marker for root or another logged-in user.
+   func setupRime() {
++    if getuid() != 0 && getuid() == geteuid() {
++      do { mayApplyGlass = try firstLaunch.prepare() }
++      catch { NSLog("Squirrel: skin backup unavailable. Keeping the configured appearance.") }
++    }
+     createDirIfNotExist(path: SquirrelApp.userDir)
+     createDirIfNotExist(path: SquirrelApp.logDir)
+     // swiftlint:disable identifier_name
+@@ -144,12 +158,26 @@ final class SquirrelApplicationDelegate: NSObject, NSApplicationDelegate, SPUSta
+ 
+   func startRime(fullCheck: Bool) {
+     print("Initializing la rime...")
+-    rimeAPI.initialize(nil)
++    // Recompute the shared view after shutdown when redeploying.
++    do {
++      try sharedFiles.refresh()
++    } catch {
++      NSLog("Squirrel: could not isolate conflicting user configuration. Skipping automatic maintenance.")
++      rimeAPI.initialize(nil)
++      return
++    }
++    var paths = RimeTraits.rimeStructInit()
++    paths.setCString(sharedFiles.url.path, to: \.shared_data_dir)
++    paths.setCString(SquirrelApp.userDir.path, to: \.user_data_dir)
++    rimeAPI.initialize(&paths)
+     // check for configuration updates
+     if rimeAPI.start_maintenance(fullCheck) {
+       // update squirrel config
+       // print("[DEBUG] maintenance suceeds")
+-      _ = rimeAPI.deploy_config_file("squirrel.yaml", "config_version")
++      // Do not retire a user's complete squirrel.yaml based on our release version.
++      let local = SquirrelApp.userDir.appendingPathComponent("squirrel.yaml")
++      let versionKey = FileManager.default.fileExists(atPath: local.path) ? "" : "config_version"
++      _ = rimeAPI.deploy_config_file("squirrel.yaml", versionKey)
+     } else {
+       // print("[DEBUG] maintenance fails")
+     }
+@@ -161,6 +189,14 @@ final class SquirrelApplicationDelegate: NSObject, NSApplicationDelegate, SPUSta
+       return
+     }
+ 
++    if mayApplyGlass, let config, let support = Bundle.main.sharedSupportURL {
++      do {
++        mayApplyGlass = try config.applyInitialAppearance(firstLaunch, bundle: support)
++      } catch {
++        mayApplyGlass = false
++        NSLog("Squirrel: cannot apply first-launch appearance. Keeping user settings.")
++      }
++    }
+     enableNotifications = config!.getString("show_notifications_when") != "never"
+     if let panel = panel, let config = self.config {
+       panel.load(config: config, forDarkMode: false)
+@@ -168,6 +204,19 @@ final class SquirrelApplicationDelegate: NSObject, NSApplicationDelegate, SPUSta
+     }
+   }
+ 
++  func restoreSkin(schemaID: String) {
++    do {
++      try firstLaunch.restore()
++      mayApplyGlass = false
++      panel?.hide()
++      loadSettings()
++      loadSettings(for: schemaID)
++    } catch {
++      NSLog("Squirrel: could not save appearance preference.")
++      NSSound.beep()
++    }
++  }
++
+   func loadSettings(for schemaID: String) {
+     if schemaID.count == 0 || schemaID.first == "." {
+       return
+diff --git a/sources/SquirrelConfig.swift b/sources/SquirrelConfig.swift
+index 3ae74a9..a11c5be 100644
+--- a/sources/SquirrelConfig.swift
++++ b/sources/SquirrelConfig.swift
+@@ -15,6 +15,37 @@ final class SquirrelConfig {
+   private var config: RimeConfig = .init()
+   private var baseConfig: SquirrelConfig?
+ 
++  private var firstRunPalette: SquirrelConfig?
++  var glassPalette: SquirrelConfig? { firstRunPalette ?? baseConfig?.glassPalette }
++
++  func applyInitialAppearance(_ state: GlassFirstLaunch, bundle: URL) throws -> Bool {
++    let light = getString("style/color_scheme")
++    let dark = getString("style/color_scheme_dark")
++    guard try state.keepAppearance(light: light, dark: dark) else { return false }
++    let defaults = ["squirrel_glass_vertical", "squirrel_glass_horizontal"]
++    if let light, defaults.contains(light), dark == nil || dark == light + "_dark",
++       has(section: "preset_color_schemes/" + light) {
++      // Already using the bundled themes. Respect existing layout and custom palette values.
++      return false
++    }
++    try useBundledGlass(at: bundle.appendingPathComponent("squirrel.yaml"))
++    return true
++  }
++
++  // Parse the bundled presets into a separate, memory-only RimeConfig.
++  // Never write to the user's configuration, including per-app options.
++  func useBundledGlass(at url: URL) throws {
++    let palette = SquirrelConfig()
++    let yaml = try String(contentsOf: url, encoding: .utf8)
++    let loaded = rimeAPI.config_load_string(&palette.config, yaml)
++    palette.isOpen = palette.config.ptr != nil
++    guard loaded,
++          palette.has(section: "preset_color_schemes/squirrel_glass_vertical"),
++          palette.has(section: "preset_color_schemes/squirrel_glass_vertical_dark")
++    else { throw CocoaError(.fileReadCorruptFile) }
++    firstRunPalette = palette
++  }
++
+   func openBaseConfig() -> Bool {
+     close()
+     isOpen = rimeAPI.config_open("squirrel", &config)
+@@ -31,6 +62,8 @@ final class SquirrelConfig {
+   }
+ 
+   func close() {
++    firstRunPalette = nil
++    cache.removeAll()
+     if isOpen {
+       _ = rimeAPI.config_close(&config)
+       baseConfig = nil
+diff --git a/sources/SquirrelInputController.swift b/sources/SquirrelInputController.swift
+index bad53d9..76c218b 100644
+--- a/sources/SquirrelInputController.swift
++++ b/sources/SquirrelInputController.swift
+@@ -245,12 +245,22 @@ final class SquirrelInputController: IMKInputController {
+     menu.addItem(sync)
+     menu.addItem(logDir)
+     menu.addItem(setting)
++    if NSApp.squirrelAppDelegate.canRestoreSkin {
++      let item = NSMenuItem(title: NSLocalizedString("Restore my theme", comment: "Menu item"),
++                            action: #selector(restoreSkin), keyEquivalent: "")
++      item.target = self
++      menu.addItem(item)
++    }
+     menu.addItem(wiki)
+     menu.addItem(update)
+ 
+     return menu
+   }
+ 
++  @objc func restoreSkin() {
++    NSApp.squirrelAppDelegate.restoreSkin(schemaID: schemaId)
++  }
++
+   @objc func deploy() {
+     NSApp.squirrelAppDelegate.deploy()
+   }
+diff --git a/sources/SquirrelPanel.swift b/sources/SquirrelPanel.swift
+index 6713166..f1578f5 100644
+--- a/sources/SquirrelPanel.swift
++++ b/sources/SquirrelPanel.swift
+@@ -9,7 +9,7 @@ import AppKit
+ 
+ final class SquirrelPanel: NSPanel {
+   private let view: SquirrelView
+-  private let back: NSVisualEffectView
++  private let back: NSView
+   var inputController: SquirrelInputController?
+ 
+   var position: NSRect
+@@ -36,15 +36,12 @@ final class SquirrelPanel: NSPanel {
+   init(position: NSRect) {
+     self.position = position
+     self.view = SquirrelView(frame: position)
+-    self.back = NSVisualEffectView()
++    self.back = Self.makeBackgroundView()
+     super.init(contentRect: position, styleMask: .nonactivatingPanel, backing: .buffered, defer: true)
+     self.level = .init(Int(CGShieldingWindowLevel()))
+     self.hasShadow = true
+     self.isOpaque = false
+     self.backgroundColor = .clear
+-    back.blendingMode = .behindWindow
+-    back.material = .hudWindow
+-    back.state = .active
+     back.wantsLayer = true
+     back.layer?.mask = view.shape
+     let contentView = NSView()
+@@ -317,6 +314,22 @@ final class SquirrelPanel: NSPanel {
+ }
+ 
+ private extension SquirrelPanel {
++  // Liquid Glass 1.1.2.1 · 2026-12-31. Backport the upstream glass view from 0cd71a6.
++  // Only the background is faded. Text and the selected candidate stay independent.
++  static func makeBackgroundView() -> NSView {
++    if #available(macOS 26.0, *) {
++      let glassView = NSGlassEffectView()
++      glassView.style = .clear
++      return glassView
++    } else {
++      let visualEffectView = NSVisualEffectView()
++      visualEffectView.blendingMode = .behindWindow
++      visualEffectView.material = .hudWindow
++      visualEffectView.state = .active
++      return visualEffectView
++    }
++  }
++
+   func mousePosition() -> NSPoint {
+     var point = NSEvent.mouseLocation
+     point = self.convertPoint(fromScreen: point)
+@@ -442,6 +455,7 @@ private extension SquirrelPanel {
+       back.frame = contentView!.bounds
+       back.frame.size.width += theme.pagingOffset
+       back.appearance = NSApp.effectiveAppearance
++      back.alphaValue = theme.glassAlpha
+       back.isHidden = false
+     } else {
+       back.isHidden = true
+diff --git a/sources/SquirrelTheme.swift b/sources/SquirrelTheme.swift
+index feacfcc..45e2380 100644
+--- a/sources/SquirrelTheme.swift
++++ b/sources/SquirrelTheme.swift
+@@ -58,6 +58,9 @@ final class SquirrelTheme {
+   private(set) var preeditLinespace: CGFloat = 0
+   private(set) var baseOffset: CGFloat = 0
+   private(set) var alpha: CGFloat = 1
++  // Liquid Glass 1.1.2.1 · 2026-12-31. Keep the stock defaults for third-party themes.
++  private(set) var glassAlpha: CGFloat = 1
++  private var configuredBorderLineWidth: CGFloat?
+ 
+   private(set) var translucency = false
+   private(set) var mutualExclusive = false
+@@ -168,7 +171,7 @@ final class SquirrelTheme {
+   } else {
+     NSSize(width: borderWidth + cornerRadius, height: borderHeight + cornerRadius)
+   }
+-  private(set) lazy var borderLineWidth: CGFloat = min(borderHeight, borderWidth)
++  var borderLineWidth: CGFloat { configuredBorderLineWidth ?? min(borderHeight, borderWidth) }
+   private(set) var candidateFormat: String {
+     get {
+       _candidateFormat
+@@ -223,9 +226,21 @@ final class SquirrelTheme {
+     var commentFontSize = config.getDouble("style/comment_font_point")
+ 
+     let colorSchemeOption = dark ? "style/color_scheme_dark" : "style/color_scheme"
+-    if let colorScheme = config.getString(colorSchemeOption) {
++    let lightScheme = config.getString("style/color_scheme")
++    let glassThemes = ["squirrel_glass_vertical", "squirrel_glass_horizontal"]
++    let isGlass = lightScheme.map { glassThemes.contains($0) } ?? false
++    // A user who selects a different light theme without a dark one keeps stock behaviour.
++    let automaticDark = dark && isGlass ? lightScheme.map { $0 + "_dark" } : nil
++    let scheme = config.glassPalette == nil
++      ? (config.getString(colorSchemeOption) ?? automaticDark)
++      : (dark ? "squirrel_glass_vertical_dark" : "squirrel_glass_vertical")
++    let glassSelected = scheme.map { glassThemes.contains($0) || glassThemes.map { $0 + "_dark" }.contains($0) } ?? false
++    glassAlpha = config.getDouble("style/glass_alpha").map { min(1, max(0, $0)) } ?? (glassSelected ? 0.91 : 1)
++    configuredBorderLineWidth = config.getDouble("style/border_line_width").map { max(0, $0) } ?? (glassSelected ? 0.4 : nil)
++    if let colorScheme = scheme {
+       if colorScheme != "native" {
+         native = false
++        let config = config.glassPalette ?? config
+         let prefix = "preset_color_schemes/\(colorScheme)"
+         colorSpace = .from(name: config.getString("\(prefix)/color_space") ?? "")
+         backgroundColor ?= config.getColor("\(prefix)/back_color", inSpace: colorSpace)
+@@ -263,6 +278,8 @@ final class SquirrelTheme {
+         commentFontSize ?= config.getDouble("\(prefix)/comment_font_point")
+ 
+         alpha ?= config.getDouble("\(prefix)/alpha").map { max(0, min(1, $0)) }
++        glassAlpha ?= config.getDouble("\(prefix)/glass_alpha").map { max(0, min(1, $0)) }
++        configuredBorderLineWidth ?= config.getDouble("\(prefix)/border_line_width").map { max(0, $0) }
+         cornerRadius ?= config.getDouble("\(prefix)/corner_radius")
+         hilitedCornerRadius ?= config.getDouble("\(prefix)/hilited_corner_radius")
+         surroundingExtraExpansion ?= config.getDouble("\(prefix)/surrounding_extra_expansion")
