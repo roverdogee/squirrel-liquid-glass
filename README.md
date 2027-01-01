@@ -143,7 +143,7 @@ patch:
 
 ## 致谢与许可
 
-感谢 [Rime](https://rime.im/) 和[鼠须管](https://github.com/rime/squirrel)开发者。原生玻璃视图移植自[鼠须管上游提交 0cd71a6](https://github.com/rime/squirrel/commit/0cd71a6130a5866b0ae6ba0494929ebdc8211194)。
+感谢 [Rime](https://rime.im/) 和[鼠须管](https://github.com/rime/squirrel)开发者。原生玻璃视图移植自鼠须管上游的 [PR #1141](https://github.com/rime/squirrel/pull/1141)（[提交 88dad5d](https://github.com/rime/squirrel/commit/88dad5d1b9453228185a17011f8d7c95819a60a6)）。
 
 特别感谢 **[Lufs X](https://github.com/LufsX)** 分享 [macos12_light 原作](https://github.com/LufsX/rime/blob/master/squirrel.yaml)。本项目以这套皮肤为基础，调整了选中色、背景、圆角、字号和间距，并补充横竖排与深色配色。
 

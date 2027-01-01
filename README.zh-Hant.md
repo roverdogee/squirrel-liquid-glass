@@ -143,7 +143,7 @@ patch:
 
 ## 致謝與授權
 
-感謝 [Rime](https://rime.im/) 與[鼠鬚管](https://github.com/rime/squirrel)的開發者。原生玻璃檢視元件移植自[鼠鬚管上游的 0cd71a6 提交紀錄](https://github.com/rime/squirrel/commit/0cd71a6130a5866b0ae6ba0494929ebdc8211194)。
+感謝 [Rime](https://rime.im/) 與[鼠鬚管](https://github.com/rime/squirrel)的開發者。原生玻璃檢視元件移植自鼠鬚管上游的 [PR #1141](https://github.com/rime/squirrel/pull/1141)（[提交紀錄 88dad5d](https://github.com/rime/squirrel/commit/88dad5d1b9453228185a17011f8d7c95819a60a6)）。
 
 特別感謝 **[Lufs X](https://github.com/LufsX)** 分享 [macos12_light 原作](https://github.com/LufsX/rime/blob/master/squirrel.yaml)。本專案以這套佈景主題為基礎，調整了選取項目的底色、背景、圓角、字級與間距，並加入直排、橫排與深色配色。
 
